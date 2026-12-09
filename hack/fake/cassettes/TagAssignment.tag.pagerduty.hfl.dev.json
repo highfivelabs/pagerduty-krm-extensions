@@ -2,44 +2,74 @@
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
   "vars": {
+    "assigned": "rehearsal-assigned",
     "ep": "rehearsal-ep",
     "optfield": "rehearsal-optfield",
     "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
     "svc": "rehearsal-svc",
     "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
     "user": "rehearsal-user",
     "wf": "rehearsal-wf"
   },
   "interactions": [
     {
+      "method": "POST",
+      "path": "/tags",
+      "body": "{\"tag\":{\"label\":\"{{name}}-assigned\",\"type\":\"tag\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000010,\"tag\":{\"label\":\"{{name}}-assigned\",\"type\":\"tag\"}}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/teams",
+      "body": "{\"team\":{\"name\":\"{{name}}-tagged\",\"type\":\"team\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000011,\"team\":{\"name\":\"{{name}}-tagged\",\"type\":\"team\"}}\n"
+    },
+    {
       "method": "GET",
-      "path": "/example-entity-type/example-id/tags",
+      "path": "/teams/rehearsal-tagged/tags",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"tags\":[]}\n"
     },
     {
       "method": "POST",
-      "path": "/example-entity-type/example-id/change_tags",
-      "body": "{\"add\":[{\"type\":\"tag\"}]}",
+      "path": "/teams/rehearsal-tagged/change_tags",
+      "body": "{\"add\":[{\"id\":\"rehearsal-assigned\",\"type\":\"tag_reference\"}]}",
       "status": 200,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"status\":\"ok\"}"
     },
     {
       "method": "GET",
-      "path": "/example-entity-type/example-id/tags",
+      "path": "/teams/rehearsal-tagged/tags",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"tags\":[{\"type\":\"tag\"}]}\n"
+      "response": "{\"tags\":[{\"id\":\"rehearsal-assigned\",\"type\":\"tag_reference\"}]}\n"
     },
     {
       "method": "POST",
-      "path": "/example-entity-type/example-id/change_tags",
-      "body": "{\"remove\":[{\"type\":\"tag\"}]}",
+      "path": "/teams/rehearsal-tagged/change_tags",
+      "body": "{\"remove\":[{\"id\":\"rehearsal-assigned\",\"type\":\"tag_reference\"}]}",
       "status": 200,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"status\":\"ok\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/tags/rehearsal-assigned",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/teams/rehearsal-tagged",
+      "status": 204
     }
   ]
 }

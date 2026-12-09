@@ -2,12 +2,16 @@
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
   "vars": {
+    "assigned": "rehearsal-assigned",
     "ep": "rehearsal-ep",
     "optfield": "rehearsal-optfield",
     "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
     "supporting": "rehearsal-supporting",
     "svc": "rehearsal-svc",
     "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
     "user": "rehearsal-user",
     "wf": "rehearsal-wf"
   },
@@ -18,7 +22,7 @@
       "body": "{\"service\":{\"escalation_policy\":{\"id\":\"rehearsal-ep\",\"type\":\"escalation_policy_reference\"},\"name\":\"{{name}}-supporting\",\"type\":\"service\"}}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000008,\"service\":{\"escalation_policy\":{\"id\":\"rehearsal-ep\",\"type\":\"escalation_policy_reference\"},\"name\":\"{{name}}-supporting\",\"type\":\"service\"}}\n"
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000012,\"service\":{\"escalation_policy\":{\"id\":\"rehearsal-ep\",\"type\":\"escalation_policy_reference\"},\"name\":\"{{name}}-supporting\",\"type\":\"service\"}}\n"
     },
     {
       "method": "POST",

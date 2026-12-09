@@ -2,13 +2,17 @@
   "recorded": "2000-01-01T00:00:00Z",
   "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
   "vars": {
+    "assigned": "rehearsal-assigned",
     "dependentBusiness": "rehearsal-dependentBusiness",
     "ep": "rehearsal-ep",
     "optfield": "rehearsal-optfield",
     "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
     "supporting": "rehearsal-supporting",
     "svc": "rehearsal-svc",
     "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
     "user": "rehearsal-user",
     "wf": "rehearsal-wf"
   },
