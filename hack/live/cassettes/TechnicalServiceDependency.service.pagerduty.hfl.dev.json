@@ -1,0 +1,56 @@
+{
+  "recorded": "2026-12-10T01:40:44Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "ep": "PAPVJTE",
+    "orch": "f2151dca-e447-4e8c-a95a-04b4b9a32bbb",
+    "supporting": "PEFPJ62",
+    "svc": "PIRAJIS",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/services",
+      "body": "{\"service\":{\"escalation_policy\":{\"id\":\"PAPVJTE\",\"type\":\"escalation_policy_reference\"},\"name\":\"{{name}}-supporting\",\"type\":\"service\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"service\":{\"id\":\"PEFPJ62\",\"name\":\"{{name}}-supporting\",\"description\":null,\"created_at\":\"2026-12-09T19:40:44-06:00\",\"updated_at\":\"2026-12-09T19:40:44-06:00\",\"status\":\"active\",\"teams\":[],\"alert_creation\":\"create_alerts_and_incidents\",\"addons\":[],\"scheduled_actions\":[],\"support_hours\":null,\"last_incident_timestamp\":null,\"escalation_policy\":{\"id\":\"PAPVJTE\",\"type\":\"escalation_policy_reference\",\"summary\":\"{{run}}\",\"self\":\"{{baseURL}}/escalation_policies/PAPVJTE\",\"html_url\":\"https://{{redacted}}.pagerduty.com/escalation_policies/PAPVJTE\"},\"incident_urgency_rule\":{\"type\":\"constant\",\"urgency\":\"high\"},\"acknowledgement_timeout\":null,\"auto_resolve_timeout\":null,\"alert_grouping\":null,\"alert_grouping_timeout\":null,\"alert_grouping_parameters\":{\"type\":null,\"config\":null},\"integrations\":[],\"type\":\"service\",\"summary\":\"{{name}}-supporting\",\"self\":\"{{baseURL}}/services/PEFPJ62\",\"html_url\":\"https://{{redacted}}.pagerduty.com/service-directory/PEFPJ62\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/service_dependencies/associate",
+      "body": "{\"relationships\":[{\"dependent_service\":{\"id\":\"PIRAJIS\",\"type\":\"service\"},\"supporting_service\":{\"id\":\"PEFPJ62\",\"type\":\"service\"}}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJO2F4BA7NDTWEDU3\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"PEFPJ62\",\"type\":\"technical_service_reference\"},\"dependent_service\":{\"id\":\"PIRAJIS\",\"type\":\"technical_service_reference\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/service_dependencies/technical_services/PIRAJIS",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJO2F4BA7NDTWEDU3\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"PEFPJ62\",\"type\":\"technical_service_reference\"},\"dependent_service\":{\"id\":\"PIRAJIS\",\"type\":\"technical_service_reference\"}}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/service_dependencies/disassociate",
+      "body": "{\"relationships\":[{\"dependent_service\":{\"id\":\"PIRAJIS\",\"type\":\"service\"},\"supporting_service\":{\"id\":\"PEFPJ62\",\"type\":\"service\"}}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJO2F4BA7NDTWEDU3\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"PEFPJ62\",\"type\":\"technical_service_reference\"},\"dependent_service\":{\"id\":\"PIRAJIS\",\"type\":\"technical_service_reference\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/service_dependencies/technical_services/PIRAJIS",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[]}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/services/PEFPJ62",
+      "status": 204
+    }
+  ]
+}

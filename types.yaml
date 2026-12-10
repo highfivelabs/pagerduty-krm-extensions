@@ -1346,7 +1346,7 @@ kinds:
     html_url: https://example.com/
     self: https://example.com/
     summary: example-summary
-  readiness: fake
+  readiness: live
 - kind: Team
   group: team.pagerduty.hfl.dev
   version: v1alpha1
@@ -1698,4 +1698,4 @@ kinds:
       type: service
   serverFields:
     type: service_dependency
-  readiness: fake
+  readiness: live
