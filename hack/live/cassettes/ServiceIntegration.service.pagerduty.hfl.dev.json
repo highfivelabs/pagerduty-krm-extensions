@@ -1,0 +1,98 @@
+{
+  "recorded": "2026-12-10T00:45:30Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "ep": "PEELZSR",
+    "orch": "a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
+    "svc": "P8ONP3T",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/services/P8ONP3T/integrations",
+      "body": "{\"integration\":{\"name\":\"{{name}}\",\"type\":\"generic_events_api_inbound_integration\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "body": "{\"integration\":{\"name\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}-changed\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}-changed\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}-changed\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "body": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"hfl-live-drift\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"hfl-live-drift\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"hfl-live-drift\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "body": "{\"integration\":{\"name\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}-changed\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"config\":{\"fields\":{}},\"created_at\":\"2026-12-09T18:45:31-06:00\",\"html_url\":\"https://subdomain.pagerduty.com/services/P8ONP3T/integrations/PYCXCEU\",\"id\":\"PYCXCEU\",\"integration_key\":\"{{redacted}}\",\"name\":\"{{name}}-changed\",\"self\":\"{{baseURL}}/services/P8ONP3T/integrations/PYCXCEU\",\"service\":{\"html_url\":\"https://subdomain.pagerduty.com/service-directory/P8ONP3T\",\"id\":\"P8ONP3T\",\"self\":\"{{baseURL}}/services/P8ONP3T\",\"summary\":\"{{run}}\",\"type\":\"service_reference\"},\"summary\":\"{{name}}-changed\",\"type\":\"generic_events_api_inbound_integration\",\"vendor\":{\"html_url\":null,\"id\":\"PTS9BY7\",\"self\":\"{{baseURL}}/vendors/PTS9BY7\",\"summary\":\"Events API v1\",\"type\":\"vendor_reference\"}}}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/integrations/PYCXCEU",
+      "status": 404,
+      "contentType": "application/json",
+      "response": "{\"error\":{\"message\":\"Not Found\",\"code\":2100}}"
+    }
+  ]
+}

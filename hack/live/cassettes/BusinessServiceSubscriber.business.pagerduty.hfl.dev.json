@@ -1,0 +1,70 @@
+{
+  "recorded": "2026-12-10T00:45:34Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "ep": "PEELZSR",
+    "orch": "a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
+    "subscribed": "PBREN9F",
+    "subscriber": "PHU28T5",
+    "svc": "P8ONP3T",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/business_services",
+      "body": "{\"business_service\":{\"name\":\"{{name}}-subscribed\"}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"business_service\":{\"id\":\"PBREN9F\",\"name\":\"{{name}}-subscribed\",\"type\":\"business_service\",\"self\":\"{{baseURL}}/business_services/PBREN9F\",\"description\":\"\",\"team\":null,\"point_of_contact\":null,\"summary\":\"{{name}}-subscribed\",\"html_url\":null}}"
+    },
+    {
+      "method": "POST",
+      "path": "/teams",
+      "body": "{\"team\":{\"name\":\"{{name}}-subscriber\",\"type\":\"team\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"team\":{\"id\":\"PHU28T5\",\"name\":\"{{name}}-subscriber\",\"description\":null,\"type\":\"team\",\"summary\":\"{{name}}-subscriber\",\"self\":\"{{baseURL}}/teams/PHU28T5\",\"html_url\":\"https://subdomain.pagerduty.com/teams/PHU28T5\",\"default_role\":\"manager\",\"parent\":null}}"
+    },
+    {
+      "method": "GET",
+      "path": "/business_services/PBREN9F/subscribers",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"more\":false,\"offset\":0,\"total\":0,\"account_id\":\"PVAKR65\",\"limit\":100,\"subscribers\":[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/business_services/PBREN9F/subscribers",
+      "body": "{\"subscribers\":[{\"subscriber_id\":\"PHU28T5\",\"subscriber_type\":\"team\"}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"subscriptions\":[{\"result\":\"success\",\"account_id\":\"PVAKR65\",\"subscribable_id\":\"PBREN9F\",\"subscriber_id\":\"PHU28T5\",\"subscribable_type\":\"business_service\",\"subscriber_type\":\"team\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/business_services/PBREN9F/subscribers",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"more\":false,\"offset\":100,\"total\":1,\"account_id\":\"PVAKR65\",\"limit\":100,\"subscribers\":[{\"subscriber_id\":\"PHU28T5\",\"subscriber_type\":\"team\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/business_services/PBREN9F/unsubscribe",
+      "body": "{\"subscribers\":[{\"subscriber_id\":\"PHU28T5\",\"subscriber_type\":\"team\"}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"deleted_count\":1,\"non_existent_count\":0,\"unauthorized_count\":0}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/business_services/PBREN9F",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/teams/PHU28T5",
+      "status": 204
+    }
+  ]
+}

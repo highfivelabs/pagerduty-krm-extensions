@@ -1,0 +1,122 @@
+{
+  "recorded": "2026-12-10T00:45:32Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "ep": "PEELZSR",
+    "orch": "a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
+    "svc": "P8ONP3T",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:30.370881075Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:30.370881075Z\"}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/enablements/aiops",
+      "body": "{\"enablement\":{\"enabled\":false}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.247033775Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.247033775Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.247033775Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.247033775Z\"}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/enablements/aiops",
+      "body": "{\"enablement\":{\"enabled\":true}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.577727304Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.577727304Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.577727304Z\"}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/enablements/aiops",
+      "body": "{\"enablement\":{\"enabled\":false}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.787099477Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":false,\"updated_at\":\"2026-12-10T00:45:33.787099477Z\"}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/enablements/aiops",
+      "body": "{\"enablement\":{\"enabled\":true}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.939844020Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.939844020Z\"}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/services/P8ONP3T/enablements",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:33.939844020Z\"}]}"
+    },
+    {
+      "method": "PUT",
+      "path": "/services/P8ONP3T/enablements/aiops",
+      "body": "{\"enablement\":{\"enabled\":true}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; version=2",
+      "response": "{\"enablements\":[{\"feature\":\"aiops\",\"enabled\":true,\"updated_at\":\"2026-12-10T00:45:34.159011281Z\"}]}"
+    }
+  ]
+}

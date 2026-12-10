@@ -1,0 +1,61 @@
+{
+  "recorded": "2026-12-10T00:45:37Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "assigned": "PGF6JZ3",
+    "dependentBusiness": "PXFT9XS",
+    "ep": "PEELZSR",
+    "orch": "a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
+    "subscribed": "PBREN9F",
+    "subscriber": "PHU28T5",
+    "supporting": "PVUC85U",
+    "svc": "P8ONP3T",
+    "tagged": "PDHE7DF",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/business_services",
+      "body": "{\"business_service\":{\"name\":\"{{name}}-dependent\"}}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"business_service\":{\"id\":\"PXFT9XS\",\"name\":\"{{name}}-dependent\",\"type\":\"business_service\",\"self\":\"{{baseURL}}/business_services/PXFT9XS\",\"description\":\"\",\"team\":null,\"point_of_contact\":null,\"summary\":\"{{name}}-dependent\",\"html_url\":null}}"
+    },
+    {
+      "method": "POST",
+      "path": "/service_dependencies/associate",
+      "body": "{\"relationships\":[{\"dependent_service\":{\"id\":\"PXFT9XS\",\"type\":\"business_service\"},\"supporting_service\":{\"id\":\"P8ONP3T\",\"type\":\"service\"}}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJNUIXDU4HZE6OC3M\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"P8ONP3T\",\"type\":\"technical_service_reference\"},\"dependent_service\":{\"id\":\"PXFT9XS\",\"type\":\"business_service_reference\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/service_dependencies/business_services/PXFT9XS",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJNUIXDU4HZE6OC3M\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"P8ONP3T\",\"type\":\"technical_service_reference\",\"relationships\":null},\"dependent_service\":{\"id\":\"PXFT9XS\",\"type\":\"business_service_reference\",\"relationships\":null}}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/service_dependencies/disassociate",
+      "body": "{\"relationships\":[{\"dependent_service\":{\"id\":\"PXFT9XS\",\"type\":\"business_service\"},\"supporting_service\":{\"id\":\"P8ONP3T\",\"type\":\"service\"}}]}",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[{\"id\":\"D2HJNUIXDU4HZE6OC3M\",\"type\":\"service_dependency\",\"supporting_service\":{\"id\":\"P8ONP3T\",\"type\":\"technical_service_reference\"},\"dependent_service\":{\"id\":\"PXFT9XS\",\"type\":\"business_service_reference\"}}]}"
+    },
+    {
+      "method": "GET",
+      "path": "/service_dependencies/business_services/PXFT9XS",
+      "status": 200,
+      "contentType": "application/vnd.pagerduty+json; charset=UTF-8",
+      "response": "{\"relationships\":[]}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/business_services/PXFT9XS",
+      "status": 204
+    }
+  ]
+}

@@ -323,7 +323,7 @@ kinds:
     businessServiceID: example-id
     subscriber_id: example-subscriber-id
     subscriber_type: user
-  readiness: fake
+  readiness: live
 - kind: Enablement
   group: enablement.pagerduty.hfl.dev
   version: v1alpha1
@@ -356,7 +356,7 @@ kinds:
     feature: aiops
     updated_at: '2000-01-01T00:00:00Z'
     warnings: []
-  readiness: fake
+  readiness: live
 - kind: EscalationPolicy
   group: escalation.pagerduty.hfl.dev
   version: v1alpha1
@@ -1242,7 +1242,7 @@ kinds:
     html_url: https://example.com/
     self: https://example.com/
     summary: example-summary
-  readiness: fake
+  readiness: live
 - kind: SlackConnection
   group: slack.pagerduty.hfl.dev
   version: v1alpha1
@@ -1654,7 +1654,7 @@ kinds:
       type: business_service
   serverFields:
     type: service_dependency
-  readiness: fake
+  readiness: live
 - kind: TechnicalServiceDependency
   group: service.pagerduty.hfl.dev
   version: v1alpha1

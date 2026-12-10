@@ -44,6 +44,45 @@
     "target": "api.pagerduty.com",
     "lastPass": "2026-11-20T23:56:43Z"
   },
+  "BusinessServiceDependency.service.pagerduty.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:38Z",
+    "target": "api.pagerduty.com",
+    "lastPass": "2026-12-10T00:45:38Z"
+  },
+  "BusinessServiceSubscriber.business.pagerduty.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "delete"
+    ],
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:35Z",
+    "target": "api.pagerduty.com",
+    "lastPass": "2026-12-10T00:45:35Z"
+  },
+  "Enablement.enablement.pagerduty.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete"
+    ],
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:34Z",
+    "target": "api.pagerduty.com",
+    "lastPass": "2026-12-10T00:45:34Z"
+  },
   "EscalationPolicy.escalation.pagerduty.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -375,6 +414,21 @@
     "date": "2026-11-16T06:32:33Z",
     "target": "api.pagerduty.com"
   },
+  "ServiceIntegration.service.pagerduty.hfl.dev": {
+    "result": "pass",
+    "steps": [
+      "create",
+      "read",
+      "update",
+      "drift",
+      "delete",
+      "gone"
+    ],
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:32Z",
+    "target": "api.pagerduty.com",
+    "lastPass": "2026-12-10T00:45:32Z"
+  },
   "Tag.tag.pagerduty.hfl.dev": {
     "result": "pass",
     "steps": [
@@ -387,6 +441,16 @@
     "date": "2026-11-20T23:56:40Z",
     "target": "api.pagerduty.com",
     "lastPass": "2026-11-20T23:56:40Z"
+  },
+  "TagAssignment.tag.pagerduty.hfl.dev": {
+    "result": "fail",
+    "steps": [
+      "create"
+    ],
+    "reason": "read (right after create: the API should answer what was sent): Ready reason Created, want [Unchanged] (reading it: not found)",
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:36Z",
+    "target": "api.pagerduty.com"
   },
   "Team.team.pagerduty.hfl.dev": {
     "result": "pass",
@@ -402,6 +466,14 @@
     "date": "2026-11-20T23:56:42Z",
     "target": "api.pagerduty.com",
     "lastPass": "2026-11-20T23:56:42Z"
+  },
+  "TechnicalServiceDependency.service.pagerduty.hfl.dev": {
+    "result": "fail",
+    "steps": [],
+    "reason": "create: reconcile: create: not found (SyncFailed: create: not found)",
+    "run": "hfl-live-2612100045-cee1",
+    "date": "2026-12-10T00:45:37Z",
+    "target": "api.pagerduty.com"
   },
   "WebhookSubscription.webhook.pagerduty.hfl.dev": {
     "result": "pass",
