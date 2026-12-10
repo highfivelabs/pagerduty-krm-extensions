@@ -54,27 +54,13 @@ spec:
               custom_fields:
                 type: array
                 items:
-                  description: 'During updates:
-
-                    - Omitted fields remain unchanged
-
-                    - Null values reset fields
-
-                    - Provided values update fields
-
-
-                    Note: All updates succeed or none are applied.
-
-                    '
                   type: object
                   properties:
                     id:
-                      description: The ID of the resource.
                       type: string
                     value:
                       x-kubernetes-preserve-unknown-fields: true
                     name:
-                      description: The name of the field. May include ASCII characters, specifically lowercase letters, digits, and underescores. The `name` for a Field must be unique and cannot be changed once created.
                       type: string
                   required:
                   - value

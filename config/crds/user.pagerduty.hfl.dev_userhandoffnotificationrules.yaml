@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {id} in /users/{id}/oncall_handoff_notification_rules/{oncall_handoff_notification_rule_id}.
               notify_advance_in_minutes:
-                description: The delay before firing the rule, in minutes.
                 type: integer
               handoff_type:
-                description: The type of handoff being created.
                 type: string
                 enum:
                 - both

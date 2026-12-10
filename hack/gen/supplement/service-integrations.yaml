@@ -31,7 +31,6 @@ paths:
       tags:
       - Services
       operationId: createServiceIntegration
-      summary: Create a new integration
       parameters:
       - $ref: '#/components/parameters/header_Accept'
       - $ref: '#/components/parameters/header_Content-Type'
@@ -46,10 +45,8 @@ paths:
                   $ref: '#/components/schemas/Integration'
               required:
               - integration
-        description: The integration to be created
       responses:
         '201':
-          description: The integration that was created.
           content:
             application/json:
               schema:
@@ -73,7 +70,6 @@ paths:
       tags:
       - Services
       operationId: getServiceIntegration
-      summary: View an integration
       parameters:
       - $ref: '#/components/parameters/header_Accept'
       - $ref: '#/components/parameters/header_Content-Type'
@@ -82,7 +78,6 @@ paths:
       - $ref: '#/components/parameters/include_services_integrations'
       responses:
         '200':
-          description: The integration that was requested.
           content:
             application/json:
               schema:
@@ -105,7 +100,6 @@ paths:
       tags:
       - Services
       operationId: updateServiceIntegration
-      summary: Update an existing integration
       parameters:
       - $ref: '#/components/parameters/header_Accept'
       - $ref: '#/components/parameters/header_Content-Type'
@@ -121,10 +115,8 @@ paths:
                   $ref: '#/components/schemas/Integration'
               required:
               - integration
-        description: The integration to be updated
       responses:
         '200':
-          description: The integration that was updated.
           content:
             application/json:
               schema:
@@ -148,7 +140,6 @@ paths:
       tags:
       - Services
       operationId: deleteServiceIntegration
-      summary: Delete an integration
       parameters:
       - $ref: '#/components/parameters/header_Accept'
       - $ref: '#/components/parameters/header_Content-Type'
@@ -156,7 +147,6 @@ paths:
       - $ref: '#/components/parameters/integration_id'
       responses:
         '204':
-          description: The integration was deleted.
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -169,7 +159,6 @@ components:
   parameters:
     header_Accept:
       name: Accept
-      description: The `Accept` header is used as a versioning header.
       in: header
       required: true
       schema:
@@ -186,7 +175,6 @@ components:
         - application/json
     id:
       name: id
-      description: The ID of the resource.
       in: path
       required: true
       schema:
@@ -194,7 +182,6 @@ components:
     include_services_integrations:
       name: include[]
       in: query
-      description: Array of additional details to include.
       explode: true
       schema:
         type: string
@@ -205,23 +192,19 @@ components:
     integration_id:
       name: integration_id
       in: path
-      description: The integration ID on the service.
       required: true
       schema:
         type: string
   responses:
     ArgumentError:
-      description: Caller provided invalid arguments. Please review the response for error details. Retrying with the same arguments will *not* work.
       content:
         application/json:
           schema:
             $ref: '#/components/responses/Conflict/content/application~1json/schema'
     Conflict:
-      description: The request conflicts with the current state of the server.
       content:
         application/json:
           schema:
-            description: Generic error response from the PagerDuty API
             type: object
             properties:
               error:
@@ -233,7 +216,6 @@ components:
                   message:
                     type: string
                     readOnly: true
-                    description: Error message string
                   errors:
                     type: array
                     readOnly: true
@@ -246,13 +228,11 @@ components:
           schema:
             $ref: '#/components/responses/Conflict/content/application~1json/schema'
     NotFound:
-      description: The requested resource was not found.
       content:
         application/json:
           schema:
             $ref: '#/components/responses/Conflict/content/application~1json/schema'
     TooManyRequests:
-      description: Too many requests have been made, the rate limit has been reached.
       content:
         application/json:
           schema:
@@ -275,7 +255,6 @@ components:
           $ref: '#/components/schemas/MatchPredicate'
         value_extractors:
           type: array
-          description: Additional values that will be pulled in to the Incident object. Exactly one value extractor must have a `value_name` of `incident_key`.
           uniqueItems: true
           minItems: 1
           items:
@@ -296,7 +275,6 @@ components:
               value_name:
                 type: string
                 minLength: 1
-                description: The field name to set in the Incident object. Exactly one must use the `value_name` of `incident_key`
               regex:
                 type: string
               starts_after:
@@ -320,19 +298,16 @@ components:
           type: string
           nullable: true
           readOnly: true
-          description: A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier.
         self:
           type: string
           nullable: true
           readOnly: true
           format: url
-          description: the API show URL at which the object is accessible
         html_url:
           type: string
           nullable: true
           readOnly: true
           format: url
-          description: a URL at which the entity is uniquely displayed in the Web app
         type:
           type: string
           enum:
@@ -348,22 +323,18 @@ components:
           - events_api_v2_inbound_integration
         name:
           type: string
-          description: The name of this integration.
         service:
           $ref: '#/components/schemas/ServiceReference'
         created_at:
           type: string
           format: date-time
-          description: The date/time when this integration was created.
           readOnly: true
         vendor:
           $ref: '#/components/schemas/VendorReference'
         integration_email:
           type: string
-          description: Specify for generic_email_inbound_integration. Must be set to an email address @your-subdomain.pagerduty.com
         email_incident_creation:
           type: string
-          description: Specify for generic_email_inbound_integration
           enum:
           - on_new_email
           - on_new_email_subject
@@ -371,27 +342,23 @@ components:
           - use_rules
         email_filter_mode:
           type: string
-          description: Specify for generic_email_inbound_integration. May override email_incident_creation
           enum:
           - all-email
           - or-rules-email
           - and-rules-email
         email_parsers:
           type: array
-          description: Specify for generic_email_inbound_integration.
           uniqueItems: true
           minItems: 1
           items:
             $ref: '#/components/schemas/EmailParser'
         email_parsing_fallback:
           type: string
-          description: Specify for generic_email_inbound_integration.
           enum:
           - open_new_incident
           - discard
         email_filters:
           type: array
-          description: Specify for generic_email_inbound_integration.
           uniqueItems: true
           minItems: 1
           items:
@@ -405,7 +372,6 @@ components:
                 - always
               subject_regex:
                 type: string
-                description: Specify if subject_mode is set to match or no-match
               body_mode:
                 type: string
                 enum:
@@ -414,7 +380,6 @@ components:
                 - always
               body_regex:
                 type: string
-                description: Specify if body_mode is set to match or no-match
               from_email_mode:
                 type: string
                 enum:
@@ -423,7 +388,6 @@ components:
                 - always
               from_email_regex:
                 type: string
-                description: Specify if from_email_mode is set to match or no-match
             required:
             - subject_mode
             - body_mode
@@ -445,18 +409,15 @@ components:
           - regex
         matcher:
           type: string
-          description: Required if the type is `contains`, `exactly` or `regex`.
           minLength: 1
         part:
           type: string
-          description: The email field that will attempt to use the matcher expression. Required if the type is `contains`, `exactly` or `regex`.
           enum:
           - body
           - subject
           - from_addresses
         children:
           type: array
-          description: Additional matchers to be run. Must be not empty if the type is `all`, `any`, or `not`.
           items:
             $ref: '#/components/schemas/MatchPredicate'
       required:
@@ -490,34 +451,28 @@ components:
             type: string
             nullable: true
             readOnly: true
-            description: A short-form, server-generated string that provides succinct, important information about an object suitable for primary labeling of an entity in a client. In many cases, this will be identical to `name`, though it is not intended to be an identifier.
           type:
             type: string
             readOnly: true
-            description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
           self:
             type: string
             nullable: true
             readOnly: true
             format: url
-            description: the API show URL at which the object is accessible
           html_url:
             type: string
             nullable: true
             readOnly: true
             format: url
-            description: a URL at which the entity is uniquely displayed in the Web app
       - type: object
         properties:
           type:
             type: string
-            description: The type of object being created.
             default: tag
             enum:
             - tag
           label:
             type: string
-            description: The label of the tag.
             maxLength: 191
         required:
         - label

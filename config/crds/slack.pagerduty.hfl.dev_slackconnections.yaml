@@ -56,23 +56,19 @@ spec:
               source_id:
                 type: string
               source_type:
-                description: Configuration item of the Slack connection that indicates what PagerDuty source would be used for the connection (can be Service or Team).
                 type: string
                 enum:
                 - service_reference
                 - team_reference
               notification_type:
-                description: Configuration item of the Slack connection that indicates how Slack message will be formatted (can be `responder` or `stakeholder`)
                 type: string
                 enum:
                 - responder
                 - stakeholder
               config:
-                description: Item of the Slack connection that contains configuration options (filters).
                 type: object
                 properties:
                   events:
-                    description: Configuration item of the Slack connection allows you to subscribe to different type of events.
                     type: array
                     items:
                       type: string
@@ -90,11 +86,9 @@ spec:
                       - incident.responder.replied
                       - incident.status_update_published
                   urgency:
-                    description: Configuration item of the Slack connection allows you to filter events by urgency.
                     nullable: true
                     type: string
                   priorities:
-                    description: Configuration item of the Slack connection that allows you to filter events by priorities. If set to 'null', the connection accepts events of any priority, including those without a specified priority. If set to an empty array, only events without a specific priority are allowed. Otherwise, event filtering adheres to the specific priority codes provided in the array, and the special code 'no_prior
                     nullable: true
                     type: array
                     items:

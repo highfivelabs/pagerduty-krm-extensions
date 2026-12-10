@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {id} in /event_orchestrations/{id}/router.
               sets:
-                description: Must contain at least a "start" set, but can contain any number of additional sets that are routed to by other rules to form a directional graph of rules.
                 type: array
                 items:
-                  description: A set of rules
                   type: object
                   properties:
                     id:
-                      description: The ID of this set of rules. Rules in other sets can route events into this set using the "route_to" properties.
                       type: string
                     rules:
                       type: array
@@ -67,10 +64,8 @@ spec:
                         type: object
                         properties:
                           label:
-                            description: A description of this rule's purpose.
                             type: string
                           conditions:
-                            description: Each of these conditions is evaluated to check if an event matches this rule. The rule is considered a match if **any** of these conditions match.
                             type: array
                             items:
                               type: object
@@ -78,22 +73,17 @@ spec:
                                 expression:
                                   x-kubernetes-preserve-unknown-fields: true
                           actions:
-                            description: When an event matches this rule, these are the actions that will be taken to change the resulting alert and incident.
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           disabled:
-                            description: Indicates whether the rule is disabled and would therefore not be evaluated.
                             type: boolean
               catch_all:
-                description: When none of the Rules in a set match an event, we apply the catch_all actions to the event.
                 type: object
                 properties:
                   actions:
-                    description: These are the actions that will be taken to change the resulting alert and incident.
                     type: object
                     properties:
                       route_to:
-                        description: With a value of 'unrouted', all events are sent to the Unrouted Orchestration.
                         type: string
               connectionRef:
                 type: object

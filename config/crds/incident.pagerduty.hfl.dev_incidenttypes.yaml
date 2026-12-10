@@ -49,19 +49,14 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the Incident Type. Usage of the suffix `_default` is prohibited. This cannot be changed once the incident type has been created.
                 type: string
               display_name:
-                description: The display name of the Incident Type. Usage of the prefix `PD`, `PagerDuty`, `Default` is prohibited.
                 type: string
               parent_type:
-                description: The parent type of the Incident Type. Either name or id of the parent type can be used.
                 type: string
               enabled:
-                description: Whether the Incident Type is enabled. Defaults to true if not provided.
                 type: boolean
               description:
-                description: The description of the Incident Type.
                 type: string
               connectionRef:
                 type: object

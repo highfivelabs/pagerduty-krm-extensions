@@ -52,16 +52,12 @@ spec:
                 type: string
                 description: Fills {type_id_or_name} in /incidents/types/{type_id_or_name}/custom_fields/{field_id}.
               name:
-                description: The name of the custom field.
                 type: string
               display_name:
-                description: The display name of the Incident Type.
                 type: string
               data_type:
-                description: The data type of the custom field.
                 type: string
               field_type:
-                description: The field type of the custom field.
                 type: string
                 enum:
                 - single_value
@@ -69,16 +65,12 @@ spec:
                 - multi_value
                 - multi_value_fixed
               description:
-                description: The description of the custom field.
                 type: string
               enabled:
-                description: Whether the custom field is enabled.
                 type: boolean
               default_value:
-                description: The default value of the custom field.
                 type: string
               field_options:
-                description: The options for the custom field. Can only be applied to fields with a `field_type` of `single_value_fixed` or `multi_value_fixed`. When creating a fixed-value custom field, this property is required, as the field must be created with at least one field option.
                 type: array
                 items:
                   type: object
@@ -87,7 +79,6 @@ spec:
                       type: object
                       properties:
                         data_type:
-                          description: The kind of data represented by this option. Must match the Field's `data_type`.
                           type: string
                           enum:
                           - string
