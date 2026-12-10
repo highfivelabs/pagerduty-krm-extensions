@@ -325,12 +325,43 @@ kinds:
 - kind: SlackConnection
   skip: needs a Slack workspace connected to the PagerDuty account (an outside account and its app install); the developer account has none
 
+# The subscriber is a team made for the run, with no members, so nobody is
+# subscribed to notifications.
 - kind: BusinessServiceSubscriber
-  skip: "not yet written: needs a business service and a team or user to subscribe, made for the run"
+  replaceSample: true
+  before:
+  - method: POST
+    path: /business_services
+    body: {business_service: {name: "{{name}}-subscribed"}}
+    save: {subscribed: business_service/id}
+  - method: POST
+    path: /teams
+    body: {team: {type: team, name: "{{name}}-subscriber"}}
+    save: {subscriber: team/id}
+  after:
+  - {method: DELETE, path: "/business_services/{{var:subscribed}}", ok: [404]}
+  - {method: DELETE, path: "/teams/{{var:subscriber}}", ok: [404]}
+  spec: {businessServiceID: "{{var:subscribed}}", subscriber_id: "{{var:subscriber}}", subscriber_type: team}
+  noUpdate: a subscription cannot be changed, only made again
 - kind: JiraCloudAccountMappingRule
   skip: needs a Jira Cloud account mapped to the PagerDuty account (the Jira Cloud integration); the developer account has none
+# A tag and an empty team made for the run.
 - kind: TagAssignment
-  skip: "not yet written: needs a tag and a team, user or escalation policy to tag, made for the run"
+  replaceSample: true
+  before:
+  - method: POST
+    path: /tags
+    body: {tag: {type: tag, label: "{{name}}-assigned"}}
+    save: {assigned: tag/id}
+  - method: POST
+    path: /teams
+    body: {team: {type: team, name: "{{name}}-tagged"}}
+    save: {tagged: team/id}
+  after:
+  - {method: DELETE, path: "/tags/{{var:assigned}}", ok: [404]}
+  - {method: DELETE, path: "/teams/{{var:tagged}}", ok: [404]}
+  spec: {entityType: teams, entityID: "{{var:tagged}}", type: tag_reference, id: "{{var:assigned}}"}
+  noUpdate: a tag assignment cannot be changed, only made again
 
 # The run's service ({{var:svc}}) depends on another made for this kind.
 - kind: TechnicalServiceDependency

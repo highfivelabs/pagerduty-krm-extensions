@@ -1,20 +1,32 @@
 {
-  "recorded": "2026-11-20T23:57:30Z",
+  "recorded": "2026-12-10T00:45:38Z",
   "target": "api.pagerduty.com",
+  "vars": {
+    "assigned": "PGF6JZ3",
+    "dependentBusiness": "PXFT9XS",
+    "ep": "PEELZSR",
+    "orch": "a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
+    "subscribed": "PBREN9F",
+    "subscriber": "PHU28T5",
+    "supporting": "PVUC85U",
+    "svc": "P8ONP3T",
+    "tagged": "PDHE7DF",
+    "user": "PTZKMBJ"
+  },
   "interactions": [
     {
       "method": "DELETE",
-      "path": "/event_orchestrations/056d1b59-d56b-4bdd-9dd2-0f0afd05fdca",
+      "path": "/event_orchestrations/a3f7dc39-e768-4a60-84a4-6a7b81f4ba7d",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/services/PBF07IY",
+      "path": "/services/P8ONP3T",
       "status": 204
     },
     {
       "method": "DELETE",
-      "path": "/escalation_policies/PA3XGDX",
+      "path": "/escalation_policies/PEELZSR",
       "status": 204
     }
   ]

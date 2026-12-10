@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: pagerduty_service_integration
     hfl.dev/api-path: /services/{id}/integrations/{integration_id}
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: service.pagerduty.hfl.dev
   scope: Namespaced

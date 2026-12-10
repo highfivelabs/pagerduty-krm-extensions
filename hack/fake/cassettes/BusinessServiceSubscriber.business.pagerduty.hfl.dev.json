@@ -5,6 +5,8 @@
     "ep": "rehearsal-ep",
     "optfield": "rehearsal-optfield",
     "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
     "svc": "rehearsal-svc",
     "svcfield": "rehearsal-svcfield",
     "user": "rehearsal-user",
@@ -12,34 +14,60 @@
   },
   "interactions": [
     {
+      "method": "POST",
+      "path": "/business_services",
+      "body": "{\"business_service\":{\"name\":\"{{name}}-subscribed\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"business_service\":{\"name\":\"{{name}}-subscribed\"},\"id\":280000008}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/teams",
+      "body": "{\"team\":{\"name\":\"{{name}}-subscriber\",\"type\":\"team\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"_stub\":\"rehearsal stand-in: the fake API has no such resource\",\"id\":280000009,\"team\":{\"name\":\"{{name}}-subscriber\",\"type\":\"team\"}}\n"
+    },
+    {
       "method": "GET",
-      "path": "/business_services/example-id/subscribers",
+      "path": "/business_services/rehearsal-subscribed/subscribers",
       "status": 200,
       "contentType": "application/json",
       "response": "{\"subscribers\":[]}\n"
     },
     {
       "method": "POST",
-      "path": "/business_services/example-id/subscribers",
-      "body": "{\"subscribers\":[{\"subscriber_id\":\"example-subscriber-id\",\"subscriber_type\":\"user\"}]}",
+      "path": "/business_services/rehearsal-subscribed/subscribers",
+      "body": "{\"subscribers\":[{\"subscriber_id\":\"rehearsal-subscriber\",\"subscriber_type\":\"team\"}]}",
       "status": 200,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"status\":\"ok\"}"
     },
     {
       "method": "GET",
-      "path": "/business_services/example-id/subscribers",
+      "path": "/business_services/rehearsal-subscribed/subscribers",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"subscribers\":[{\"subscriber_id\":\"example-subscriber-id\",\"subscriber_type\":\"user\"}]}\n"
+      "response": "{\"subscribers\":[{\"subscriber_id\":\"rehearsal-subscriber\",\"subscriber_type\":\"team\"}]}\n"
     },
     {
       "method": "POST",
-      "path": "/business_services/example-id/unsubscribe",
-      "body": "{\"subscribers\":[{\"subscriber_id\":\"example-subscriber-id\",\"subscriber_type\":\"user\"}]}",
+      "path": "/business_services/rehearsal-subscribed/unsubscribe",
+      "body": "{\"subscribers\":[{\"subscriber_id\":\"rehearsal-subscriber\",\"subscriber_type\":\"team\"}]}",
       "status": 200,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"status\":\"ok\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/business_services/rehearsal-subscribed",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/teams/rehearsal-subscriber",
+      "status": 204
     }
   ]
 }

@@ -5,6 +5,8 @@
     "ep": "rehearsal-ep",
     "optfield": "rehearsal-optfield",
     "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
     "svc": "rehearsal-svc",
     "svcfield": "rehearsal-svcfield",
     "user": "rehearsal-user",
