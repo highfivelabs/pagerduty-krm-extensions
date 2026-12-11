@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: pagerduty_service_dependency
     hfl.dev/api-path: POST /service_dependencies/associate; GET /service_dependencies/technical_services/{dependentId}; POST /service_dependencies/disassociate
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: service.pagerduty.hfl.dev
   scope: Namespaced

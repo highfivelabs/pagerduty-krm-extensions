@@ -6,7 +6,7 @@ metadata:
   annotations:
     hfl.dev/terraform: pagerduty_tag_assignment
     hfl.dev/api-path: /{entity_type}/{id}/tags
-    hfl.dev/readiness: fake
+    hfl.dev/readiness: live
 spec:
   group: tag.pagerduty.hfl.dev
   scope: Namespaced

@@ -1,0 +1,70 @@
+{
+  "recorded": "2026-12-10T01:37:57Z",
+  "target": "api.pagerduty.com",
+  "vars": {
+    "assigned": "PSNLGFA",
+    "ep": "P0DRSET",
+    "orch": "24bada50-acbc-457b-a6d3-14abe3302477",
+    "svc": "PN5WFN8",
+    "tagged": "PK5K9IX",
+    "user": "PTZKMBJ"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/tags",
+      "body": "{\"tag\":{\"label\":\"{{name}}-assigned\",\"type\":\"tag\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"tag\":{\"id\":\"PSNLGFA\",\"label\":\"{{name}}-assigned\",\"type\":\"tag\",\"self\":\"{{baseURL}}/tags/PSNLGFA\",\"html_url\":null,\"summary\":\"{{name}}-assigned\"}}"
+    },
+    {
+      "method": "POST",
+      "path": "/teams",
+      "body": "{\"team\":{\"name\":\"{{name}}-tagged\",\"type\":\"team\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"team\":{\"id\":\"PK5K9IX\",\"name\":\"{{name}}-tagged\",\"description\":null,\"type\":\"team\",\"summary\":\"{{name}}-tagged\",\"self\":\"{{baseURL}}/teams/PK5K9IX\",\"html_url\":\"https://{{redacted}}.pagerduty.com/teams/PK5K9IX\",\"default_role\":\"manager\",\"parent\":null}}"
+    },
+    {
+      "method": "GET",
+      "path": "/teams/PK5K9IX/tags",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"tags\":[]}"
+    },
+    {
+      "method": "POST",
+      "path": "/teams/PK5K9IX/change_tags",
+      "body": "{\"add\":[{\"id\":\"PSNLGFA\",\"type\":\"tag_reference\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "\"ok\""
+    },
+    {
+      "method": "GET",
+      "path": "/teams/PK5K9IX/tags",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"tags\":[{\"id\":\"PSNLGFA\",\"label\":\"{{name}}-assigned\",\"type\":\"tag\",\"self\":\"{{baseURL}}/tags/PSNLGFA\",\"html_url\":null,\"summary\":\"{{name}}-assigned\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/teams/PK5K9IX/change_tags",
+      "body": "{\"remove\":[{\"id\":\"PSNLGFA\",\"type\":\"tag_reference\"}]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "\"ok\""
+    },
+    {
+      "method": "DELETE",
+      "path": "/tags/PSNLGFA",
+      "status": 204
+    },
+    {
+      "method": "DELETE",
+      "path": "/teams/PK5K9IX",
+      "status": 204
+    }
+  ]
+}

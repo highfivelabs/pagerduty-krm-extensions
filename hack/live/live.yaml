@@ -16,6 +16,7 @@
 # schedule's layer starts 30 days out, so no on-call shift (and no handoff
 # notification) begins during a run. Webhooks and extensions point at
 # example.com.
+# A run also needs KRM_LIVE_PROJECT, the Secret Manager project holding the secret.
 secret: krm-live-pagerduty      # JSON: {"token": "u+..."}
 target: api.pagerduty.com
 
@@ -362,6 +363,7 @@ kinds:
   - {method: DELETE, path: "/teams/{{var:tagged}}", ok: [404]}
   spec: {entityType: teams, entityID: "{{var:tagged}}", type: tag_reference, id: "{{var:assigned}}"}
   noUpdate: a tag assignment cannot be changed, only made again
+  lag: 10s          # a new assignment reads back a few seconds late
 
 # The run's service ({{var:svc}}) depends on another made for this kind.
 - kind: TechnicalServiceDependency
@@ -375,6 +377,7 @@ kinds:
   - {method: DELETE, path: "/services/{{var:supporting}}", ok: [404]}
   spec: {supporting_service: {id: "{{var:supporting}}", type: service}, dependent_service: {id: "{{var:svc}}", type: service}}
   noUpdate: a service dependency cannot be changed, only made again
+  lag: 20s          # a new service answers 404 to a dependency for some seconds
 
 - kind: BusinessServiceDependency
   replaceSample: true
