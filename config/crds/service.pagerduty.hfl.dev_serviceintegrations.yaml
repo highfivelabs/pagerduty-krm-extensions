@@ -65,7 +65,6 @@ spec:
                 - sql_monitor_inbound_integration
                 - events_api_v2_inbound_integration
               name:
-                description: The name of this integration.
                 type: string
               service:
                 type: object
@@ -74,10 +73,8 @@ spec:
                 type: object
                 properties: {}
               integration_email:
-                description: Specify for generic_email_inbound_integration. Must be set to an email address @your-subdomain.pagerduty.com
                 type: string
               email_incident_creation:
-                description: Specify for generic_email_inbound_integration
                 type: string
                 enum:
                 - on_new_email
@@ -85,14 +82,12 @@ spec:
                 - only_if_no_open_incidents
                 - use_rules
               email_filter_mode:
-                description: Specify for generic_email_inbound_integration. May override email_incident_creation
                 type: string
                 enum:
                 - all-email
                 - or-rules-email
                 - and-rules-email
               email_parsers:
-                description: Specify for generic_email_inbound_integration.
                 type: array
                 items:
                   type: object
@@ -115,17 +110,14 @@ spec:
                           - exactly
                           - regex
                         matcher:
-                          description: Required if the type is `contains`, `exactly` or `regex`.
                           type: string
                         part:
-                          description: The email field that will attempt to use the matcher expression. Required if the type is `contains`, `exactly` or `regex`.
                           type: string
                           enum:
                           - body
                           - subject
                           - from_addresses
                         children:
-                          description: Additional matchers to be run. Must be not empty if the type is `all`, `any`, or `not`.
                           type: array
                           items:
                             type: object
@@ -140,17 +132,14 @@ spec:
                                 - exactly
                                 - regex
                               matcher:
-                                description: Required if the type is `contains`, `exactly` or `regex`.
                                 type: string
                               part:
-                                description: The email field that will attempt to use the matcher expression. Required if the type is `contains`, `exactly` or `regex`.
                                 type: string
                                 enum:
                                 - body
                                 - subject
                                 - from_addresses
                               children:
-                                description: Additional matchers to be run. Must be not empty if the type is `all`, `any`, or `not`.
                                 type: array
                                 items:
                                   x-kubernetes-preserve-unknown-fields: true
@@ -163,7 +152,6 @@ spec:
                       - part
                       - type
                     value_extractors:
-                      description: Additional values that will be pulled in to the Incident object. Exactly one value extractor must have a `value_name` of `incident_key`.
                       type: array
                       items:
                         type: object
@@ -181,7 +169,6 @@ spec:
                             - subject
                             - from_addresses
                           value_name:
-                            description: The field name to set in the Incident object. Exactly one must use the `value_name` of `incident_key`
                             type: string
                           regex:
                             type: string
@@ -197,13 +184,11 @@ spec:
                   - action
                   - match_predicate
               email_parsing_fallback:
-                description: Specify for generic_email_inbound_integration.
                 type: string
                 enum:
                 - open_new_incident
                 - discard
               email_filters:
-                description: Specify for generic_email_inbound_integration.
                 type: array
                 items:
                   type: object
@@ -215,7 +200,6 @@ spec:
                       - no-match
                       - always
                     subject_regex:
-                      description: Specify if subject_mode is set to match or no-match
                       type: string
                     body_mode:
                       type: string
@@ -224,7 +208,6 @@ spec:
                       - no-match
                       - always
                     body_regex:
-                      description: Specify if body_mode is set to match or no-match
                       type: string
                     from_email_mode:
                       type: string
@@ -233,7 +216,6 @@ spec:
                       - no-match
                       - always
                     from_email_regex:
-                      description: Specify if from_email_mode is set to match or no-match
                       type: string
                   required:
                   - body_mode

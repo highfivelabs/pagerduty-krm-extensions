@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /event_orchestrations/{id}/integrations/{integration_id}.
               label:
-                description: Name of the Integration.
                 type: string
               connectionRef:
                 type: object

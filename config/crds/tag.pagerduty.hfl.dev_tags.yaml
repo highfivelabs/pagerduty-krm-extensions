@@ -49,13 +49,11 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - tag
                 default: tag
               label:
-                description: The label of the tag.
                 type: string
               connectionRef:
                 type: object

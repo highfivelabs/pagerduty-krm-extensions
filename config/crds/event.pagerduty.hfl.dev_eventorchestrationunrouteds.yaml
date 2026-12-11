@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {id} in /event_orchestrations/{id}/unrouted.
               sets:
-                description: Must contain at least a "start" set, but can contain any number of additional sets that are routed to by other rules to form a directional graph of rules.
                 type: array
                 items:
-                  description: A set of rules
                   type: object
                   properties:
                     id:
-                      description: The ID of this set of rules. Rules in other sets can route events into this set using the "route_to" properties.
                       type: string
                     rules:
                       type: array
@@ -67,10 +64,8 @@ spec:
                         type: object
                         properties:
                           label:
-                            description: A description of this rule's purpose.
                             type: string
                           conditions:
-                            description: Each of these conditions is evaluated to check if an event matches this rule. The rule is considered a match if **any** of these conditions match.
                             type: array
                             items:
                               type: object
@@ -78,22 +73,17 @@ spec:
                                 expression:
                                   x-kubernetes-preserve-unknown-fields: true
                           actions:
-                            description: When an event matches this rule, these are the actions that will be taken to change the resulting alert and incident.
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           disabled:
-                            description: Indicates whether the rule is disabled and would therefore not be evaluated.
                             type: boolean
               catch_all:
-                description: When none of the Rules in a set match an event, we apply the catch_all actions to the event.
                 type: object
                 properties:
                   actions:
-                    description: These are the actions that will be taken to change the resulting alert and incident.
                     type: object
                     properties:
                       severity:
-                        description: Set the severity of the resulting alert.
                         type: string
                         enum:
                         - info
@@ -101,48 +91,37 @@ spec:
                         - warning
                         - critical
                       event_action:
-                        description: Set whether the resulting alert status is trigger or resolve.
                         type: string
                         enum:
                         - trigger
                         - resolve
                       variables:
-                        description: Populate variables from event payloads and use those variables in other event actions.
                         type: array
                         items:
                           type: object
                           properties:
                             name:
-                              description: The name of the variable
                               type: string
                             path:
-                              description: Path to a field in an event, in dot-notation.
                               type: string
                             type:
-                              description: The type of operation to populate the variable. Currently only Regex-based variable extraction is supported.
                               type: string
                               enum:
                               - regex
                             value:
-                              description: A RE2 regular expression. If it contains one or more capture groups, their values will be extracted and appended together. If it contains no capture groups, the whole match is used.
                               type: string
                       extractions:
-                        description: Dynamically extract values to set and modify new and existing PD-CEF fields.
                         type: array
                         items:
                           type: object
                           properties:
                             target:
-                              description: The PD-CEF field that will be set with the value from the template.
                               type: string
                             template:
-                              description: A value that will be used to populate the target PD-CEF field. You can include variables extracted from the payload by using string interpolation.
                               type: string
                             regex:
-                              description: A RE2 regular expression. If it contains one or more capture groups, their values will be extracted and appended together. If it contains no capture groups, the whole match is used.
                               type: string
                             source:
-                              description: The path to the event field where the regex will be applied to extract a value.
                               type: string
               connectionRef:
                 type: object

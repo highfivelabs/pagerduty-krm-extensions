@@ -49,11 +49,6 @@ spec:
             type: object
             properties:
               runner_type:
-                description: 'sidecar -- The runner is backed by an external sidecar that polls for invocations.
-
-                  runbook -- The runner communicates directly with a runbook instance.
-
-                  '
                 type: string
                 enum:
                 - sidecar
@@ -63,16 +58,13 @@ spec:
               description:
                 type: string
               teams:
-                description: The list of teams associated with the Runner
                 type: array
                 items:
                   type: object
                   properties: {}
               runbook_base_uri:
-                description: The base URI of the Runbook server to connect to. May only contain alphanumeric characters, periods, underscores and dashes. Specified as the subdomain portion of an RBA host, as in <runbook_base_uri>.runbook.pagerduty.cloud
                 type: string
               runbook_api_key:
-                description: The API key to connect to the Runbook server with. If omitted, the previously stored value will remain unchanged
                 type: string
               connectionRef:
                 type: object

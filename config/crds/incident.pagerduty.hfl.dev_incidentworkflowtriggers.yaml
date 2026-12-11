@@ -55,34 +55,19 @@ spec:
                 - manual
                 - incident_type
               condition:
-                description: 'A PCL condition string.
-
-
-                  If specified, the trigger will execute when the condition is met on an incident.
-
-
-                  If unspecified, the trigger will execute on incident creation.
-
-
-                  Required if trigger_type is “conditional”, not allowed for other trigger types.
-
-                  '
                 type: string
               trigger_url:
                 type: string
               incident_types:
-                description: An optional array of Incident Types associated with the trigger when it is of type `incident_type`.
                 type: array
                 items:
                   type: string
               workflow:
-                description: Workflow to start when this trigger is invoked
                 type: object
                 properties:
                   id:
                     type: string
               services:
-                description: An optional array of Services associated with this workflow. Incidents in any of the listed Services are eligible to fire this Trigger
                 type: array
                 items:
                   type: object
@@ -90,20 +75,15 @@ spec:
                     id:
                       type: string
               is_subscribed_to_all_services:
-                description: Indicates that the Trigger should be associated with All Services
                 type: boolean
               permissions:
-                description: An object detailing who can start this Trigger. Applicable only to manual Triggers.
                 type: object
                 properties:
                   restricted:
-                    description: If true, indicates that the Trigger can only be started by authorized Users. If false, any user can start this Trigger. Applicable only to manual Triggers.
                     type: boolean
                   team_id:
-                    description: The ID of the team whose members can manually start this Trigger. Required and allowed if and only if permissions.restricted is true.
                     type: string
               is_disabled:
-                description: "Indicates whether the Trigger is disabled or not. A previous API version allowed callers to set this\nproperty independently. This behavior is deprecated. This property's value will be set based on the \n\"is_enabled\" property of the workflow to which this trigger belongs.\n"
                 type: boolean
               connectionRef:
                 type: object

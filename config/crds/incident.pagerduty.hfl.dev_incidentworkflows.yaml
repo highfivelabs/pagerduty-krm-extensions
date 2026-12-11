@@ -49,64 +49,46 @@ spec:
             type: object
             properties:
               name:
-                description: A descriptive name for the Incident Workflow
                 type: string
               description:
-                description: A description of what the Incident Workflow does
                 type: string
               team:
-                description: If specified then workflow edit permissions will be scoped to members of this team
                 type: object
                 properties: {}
               is_enabled:
-                description: 'Indicates whether the Incident Workflow is enabled or not. Disabled workflows will not be triggered, and
-
-                  will not count toward the account''s enabled workflow limit.
-
-                  '
                 type: boolean
               steps:
-                description: The ordered list of steps that execute sequentially as part of the workflow
                 type: array
                 items:
                   type: object
                   properties:
                     name:
-                      description: A descriptive name for the Step
                       type: string
                     action_configuration:
-                      description: Configuration of automated action executed by this Step
                       type: object
                       properties:
                         action_id:
-                          description: The identifier of the Action to execute
                           type: string
                         inputs:
-                          description: An unordered list of standard inputs used to configure the Action to execute
                           type: array
                           items:
                             type: object
                             properties:
                               name:
-                                description: The name for this Input. Input names are unique per action and should be used to find a specific Input.
                                 type: string
                               value:
-                                description: The configured value of the Input
                                 type: string
                             required:
                             - name
                             - value
                         inline_steps_inputs:
-                          description: An unordered list of specialized inputs used to configure a workflow-within-a-workflow
                           type: array
                           items:
                             type: object
                             properties:
                               name:
-                                description: The name for this Input. Input names are unique per action and should be used to find a specific Input.
                                 type: string
                               value:
-                                description: The configured value of the Inline Steps Input
                                 type: object
                                 properties:
                                   steps:

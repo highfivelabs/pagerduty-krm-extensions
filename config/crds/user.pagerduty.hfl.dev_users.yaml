@@ -49,25 +49,19 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - user
                 default: user
               name:
-                description: The name of the user.
                 type: string
               email:
-                description: The user's email address.
                 type: string
               time_zone:
-                description: The preferred time zone name. If null, the account's time zone will be used.
                 type: string
               color:
-                description: The schedule color.
                 type: string
               role:
-                description: The user role. Account must have the `read_only_users` ability to set a user as a `read_only_user` or a `read_only_limited_user`, and must have advanced permissions abilities to set a user as `observer` or `restricted_access`.
                 type: string
                 enum:
                 - admin
@@ -79,11 +73,9 @@ spec:
                 - read_only_limited_user
                 - user
               description:
-                description: The user's bio.
                 nullable: true
                 type: string
               job_title:
-                description: The user's title.
                 type: string
               license:
                 type: object
