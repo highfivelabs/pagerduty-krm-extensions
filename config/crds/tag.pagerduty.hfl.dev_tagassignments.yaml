@@ -60,10 +60,8 @@ spec:
                 - tag
                 - tag_reference
               label:
-                description: The label of the tag. Should be used when type is "tag".
                 type: string
               id:
-                description: The id of the tag. Should be used when type is "tag_reference".
                 type: string
               connectionRef:
                 type: object

@@ -8,14 +8,14 @@ fields:
     type: object
     required: [id, type]
     properties:
-      id: {type: string, description: The service's ID.}
-      type: {type: string, enum: [business_service, service], description: Its type.}
+      id: {type: string}
+      type: {type: string, enum: [business_service, service]}
   dependent_service:
     type: object
     required: [id, type]
     properties:
-      id: {type: string, description: The service's ID.}
-      type: {type: string, enum: [business_service], default: business_service, description: Its type.}
+      id: {type: string}
+      type: {type: string, enum: [business_service], default: business_service}
 required: [supporting_service, dependent_service]
 writeOnly: [supporting_service, dependent_service]
 id: id

@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {id} in /business_services/{id}/subscribers.
               subscriber_id:
-                description: The ID of the entity being subscribed
                 type: string
               subscriber_type:
-                description: The type of the entity being subscribed
                 type: string
                 enum:
                 - user

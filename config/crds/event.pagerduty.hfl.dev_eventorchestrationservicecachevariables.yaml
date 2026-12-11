@@ -52,62 +52,36 @@ spec:
                 type: string
                 description: Fills {service_id} in /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}.
               name:
-                description: The name of the Cache Variable
                 type: string
               disabled:
-                description: Indicates whether the Cache Variable is disabled and would therefore not be evaluated.
                 type: boolean
               configuration:
                 type: object
                 properties:
                   type:
-                    description: 'Cache Variable will be set to the most recent value seen, based on the source event field and the extraction regex specified
-
-                      '
                     type: string
                     enum:
                     - recent_value
                     - trigger_event_count
                     - external_data
                   source:
-                    description: The path to the event field where the regex will be applied to extract a value.
                     type: string
                   regex:
-                    description: 'A RE2 regular expression. If it contains one or more capture groups, their values will be extracted and appended together. If it contains no capture groups, the whole match is used.
-
-                      '
                     type: string
                   ttl_seconds:
-                    description: 'The time to live (in seconds) for how long to count trigger events before resetting back to 0.
-
-                      '
                     type: integer
                   data_type:
-                    description: 'The type of data that will eventually be set for this cache variable via an API request.
-
-                      '
                     type: string
                     enum:
                     - string
                     - number
                     - boolean
               conditions:
-                description: 'Each of these conditions is evaluated to check if an event matches this rule.
-
-                  The rule is considered a match if **any** of these conditions match.
-
-                  '
                 type: array
                 items:
                   type: object
                   properties:
                     expression:
-                      description: 'A PCL condition string.
-
-
-                        Note: The `trigger_count` and `resetting_trigger_count` operators are unsupported for Cache Variables
-
-                        '
                       type: string
               connectionRef:
                 type: object

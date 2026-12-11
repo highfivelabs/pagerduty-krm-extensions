@@ -54,7 +54,6 @@ spec:
               id:
                 type: string
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - team_reference
