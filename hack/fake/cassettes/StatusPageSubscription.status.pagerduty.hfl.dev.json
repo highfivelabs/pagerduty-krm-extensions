@@ -1,0 +1,48 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/status_pages/PSTATUSPAGE/subscriptions",
+      "body": "{\"subscription\":{\"channel\":\"webhook\",\"contact\":\"https://hooks.example.com/status\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"subscribable_object\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"type\":\"status_page_subscription\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"channel\":\"webhook\",\"contact\":\"https://hooks.example.com/status\",\"id\":270000046,\"self\":\"example-self\",\"status\":\"active\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"subscribable_object\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"type\":\"status_page_subscription\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/subscriptions/270000046",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"subscription\":{\"channel\":\"webhook\",\"contact\":\"https://hooks.example.com/status\",\"id\":270000046,\"self\":\"example-self\",\"status\":\"active\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"subscribable_object\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"type\":\"status_page_subscription\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/status_pages/PSTATUSPAGE/subscriptions/270000046",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/subscriptions/270000046",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

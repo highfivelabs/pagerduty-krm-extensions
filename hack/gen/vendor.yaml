@@ -62,7 +62,12 @@ describe:
   EventEnrichmentDefault:
     spec.id: The ID of the event enrichment to make the account's default. Set it together with type.
     spec.type: Always event_enrichment_reference.
+  StatusPagePost:
+    spec.updates: The first updates of the post, sent only when it is made. Each with notify_subscribers true is sent to the page's subscribers.
 overrides:
+  # A custom shift that has ended cannot be deleted (400): let the object go.
+  deleteOK:
+    /v3/schedules/{id}/custom_shifts/{custom_shift_id}: [400]
   # The spec documents a custom field's value as an object ({value: ...});
   # the API takes the bare value (a string, number, boolean or list), as
   # the live test sends it.
@@ -92,6 +97,39 @@ overrides:
   # API resources Terraform has no type for (api-kinds.patch).
   # Sample values where the generated ones are empty or not valid.
   apiSamples:
+    /status_pages/{id}/posts/{post_id}:
+      post_type: maintenance
+      title: Database maintenance
+      starts_at: "2030-01-10T02:00:00Z"
+      ends_at: "2030-01-10T03:00:00Z"
+      status_page: {id: PSTATUSPAGE, type: status_page}
+      updates:
+      - type: status_page_post_update
+        message: Planned database maintenance.
+        status: {id: PSTATUS, type: status_page_status}
+        severity: {id: PSEVERITY, type: status_page_severity}
+        impacted_services: []
+        update_frequency_ms: null
+        notify_subscribers: false
+    /status_pages/{id}/subscriptions/{subscription_id}:
+      channel: webhook
+      contact: https://hooks.example.com/status
+      status_page: {id: PSTATUSPAGE, type: status_page}
+      subscribable_object: {id: PSTATUSPAGE, type: status_page}
+      type: status_page_subscription
+    /templates/{id}: {template_type: status_update, name: incident-update, templated_fields: {email_subject: Incident update, message: We are investigating.}}
+    /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}: {contact_method: {id: PCONTACT, type: email_contact_method_reference}}
+    /v3/schedules/{id}/custom_shifts/{custom_shift_id}: {start_time: "2030-01-10T02:00:00Z", end_time: "2030-01-10T10:00:00Z", assignments: [{type: shift_assignment, member: {type: user_member, user_id: PUSER}}]}
+    /v3/schedules/{id}/overrides/{override_id}: {rotation_id: PROTATION, start_time: "2030-01-10T02:00:00Z", end_time: "2030-01-10T10:00:00Z", overridden_member: {type: user_member, user_id: PUSER}, overriding_member: {type: user_member, user_id: POTHER}}
+    /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}:
+      name: weekdays
+      start_time: {date_time: "2030-01-07T09:00:00Z", time_zone: America/Chicago}
+      end_time: {date_time: "2030-01-07T17:00:00Z", time_zone: America/Chicago}
+      effective_since: "2030-01-07T09:00:00Z"
+      recurrence: ["RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"]
+      assignment_strategy: {type: rotating_member_assignment_strategy, shifts_per_member: 1, members: [{type: user_member, user_id: PUSER}]}
+    /webhook_subscriptions/oauth_clients/{id}: {name: webhook-client, client_id: example-client-id, token_url: "https://auth.example.com/oauth/token", grant_type: client_credentials}
+    /workflows/integrations/{integration_id}/connections/{id}: {name: example-connection, service_url: "https://service.example.com", secrets: {token: example-token}}
     /session_configurations: {type: web}
     /business_services/priority_thresholds: {id: PPRIORITY, order: 1}
     /enrichment/event_enrichments/default: {id: 0f4a1c2e-1111-4222-8333-444455556666, type: event_enrichment_reference}
@@ -115,6 +153,17 @@ overrides:
       state: disabled
       cidr_entries: [{cidr: 203.0.113.0/24, description: office}]
   apiKinds:
+    /services/custom_fields/{field_id}/field_options/{field_option_id}: ServiceCustomFieldOption
+    /status_pages/{id}/posts/{post_id}: StatusPagePost
+    /status_pages/{id}/subscriptions/{subscription_id}: StatusPageSubscription
+    /templates/{id}: StatusUpdateTemplate
+    /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}: UserStatusUpdateNotificationRule
+    /v3/schedules/{id}/custom_shifts/{custom_shift_id}: Schedulev2CustomShift
+    /v3/schedules/{id}/overrides/{override_id}: Schedulev2Override
+    /v3/schedules/{id}/rotations/{rotation_id}: Schedulev2Rotation
+    /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}: Schedulev2RotationEvent
+    /webhook_subscriptions/oauth_clients/{id}: WebhookOauthClient
+    /workflows/integrations/{integration_id}/connections/{id}: WorkflowIntegrationConnection
     /business_services/priority_thresholds: BusinessServicePriorityThreshold
     /enrichment/event_enrichments/{id}: EventEnrichment
     /enrichment/event_enrichments/{id}/rules: EventEnrichmentRuleSet
@@ -134,6 +183,13 @@ overrides:
   # /services/{id}/enablements/{feature_name}; no DELETE, so a settings kind)
   # is the entry of GET /services/{id}/enablements whose feature is the name.
   readFrom:
+    # A create, a PUT and a delete, but the single read wraps the rule in
+    # another name than the create: read it from the user's list instead.
+    /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}:
+      path: /users/{id}/status_update_notification_rules
+      field: id
+      list: status_update_notification_rules
+      param: status_update_notification_rule_id
     /teams/{id}/users/{user_id}:
       path: /teams/{id}/members
       field: user.id
@@ -163,6 +219,8 @@ overrides:
     list: tags
     deleteEnvelope: remove
   bodyArray:
+  - /v3/schedules/{id}/overrides/{override_id}
+  - /v3/schedules/{id}/custom_shifts/{custom_shift_id}
   - /business_services/{id}/subscribers
   - /{entity_type}/{id}/tags
   # A team's member list is paginated (25 by default, 100 at most).
@@ -177,16 +235,34 @@ overrides:
   # parent reference instead).
   createOnly:
     /incidents/types/{type_id_or_name}: [parent_type]
+    # The update's body has no updates.
+    /status_pages/{id}/posts/{post_id}: [updates]
     # A Jira Cloud account mapping rule's service and Jira project: the
     # update's body (RuleUpdateRequest) has neither.
     /integration-jira-cloud/accounts_mappings/{id}/rules/{rule_id}: [config.service, config.jira.project]
   # A ServiceNow extension's password is not read back (the Terraform
   # provider keeps it from its own state).
+  requiredWriteOnly:
+    # A connection's secrets are left out: a rule for the whole object would
+    # refuse secretRefs that fill one key of it (secrets.token).
+    /status_pages/{id}/posts/{post_id}: [updates]
+    /webhook_subscriptions/oauth_clients/{id}: [client_secret]
+    /session_configurations: [idle_session_ttl]
+    /enrichment/integrations/servicenow/credentials/{credentials_id}: [password]
+    /v3/schedules/{id}/overrides/{override_id}: [start_time]
+    /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}: [effective_since]
   writeOnly:
     # The write takes up to 15552000 seconds and the read's own limit is
     # 86400. If PagerDuty answered a capped value, comparing it would write
     # again on every sync, and each write signs people out.
     /session_configurations: [idle_session_ttl]
+    /webhook_subscriptions/oauth_clients/{id}: [client_secret]
+    /workflows/integrations/{integration_id}/connections/{id}: [secrets]
+    # The read names a post's updates by reference.
+    /status_pages/{id}/posts/{post_id}: [updates]
+    # PagerDuty moves a past value to now.
+    /v3/schedules/{id}/overrides/{override_id}: [start_time]
+    /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}: [effective_since]
     /extensions/{id}: [config.snow_password]
     # Never answered (the spec marks it writeOnly).
     /enrichment/integrations/servicenow/credentials/{credentials_id}: [password]
@@ -196,6 +272,9 @@ overrides:
   # {id} is the tagged entity's; the body's id is the tag's.
   paramFields:
     /{entity_type}/{id}/tags: {id: entityID}
+    # The status page a post or a subscription is on is named in the body too.
+    /status_pages/{id}/posts/{post_id}: {id: status_page.id}
+    /status_pages/{id}/subscriptions/{subscription_id}: {id: status_page.id}
   # The create's array is the body's add (remove is the undo's).
   envelope:
     /{entity_type}/{id}/tags: {request: add}
@@ -206,6 +285,12 @@ overrides:
     # The create's body is bare and the update's is {"schema": ...}
     # (descriptorFields makes the create bare).
     /enrichment/schemas/{schema_id}: {request: schema}
+    # Made as a list of one under "overrides"/"custom_shifts", read and
+    # updated singly under the singular name (descriptorFields).
+    /v3/schedules/{id}/overrides/{override_id}: {response: override}
+    /v3/schedules/{id}/custom_shifts/{custom_shift_id}: {response: custom_shift}
+  # contact_method is a reference whose id and type the spec marks read-only,
+  # though the write takes them.
   # (Inside allOf because "required" beside a field's schema marks the field
   # itself required, not its properties.)
   extraFields:
@@ -218,10 +303,34 @@ overrides:
           properties:
             id: {type: string}
             type: {type: string, enum: [event_enrichment_reference]}
+    /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}:
+      status_update_notification_rule:
+        allOf:
+        - type: object
+          required: [contact_method]
+          properties:
+            contact_method:
+              type: object
+              required: [id, type]
+              properties:
+                id: {type: string}
+                type: {type: string, enum: [email_contact_method_reference, phone_contact_method_reference, push_notification_contact_method_reference, sms_contact_method_reference, whatsapp_contact_method_reference]}
   # Per-call descriptor keys no other option sets (api-kinds.patch).
   descriptorFields:
     /enrichment/schemas/{schema_id}:
       create: {bareBody: true}
+    /v3/schedules/{id}/overrides/{override_id}:
+      create: {envelope: overrides/0}
+      update:
+        request:
+          override: {type: override_shift, start_time: "{start_time}", end_time: "{end_time}", overridden_member: "{overridden_member}", overriding_member: "{overriding_member}"}
+      createOnly: [custom_shift_id, rotation_id]
+    /v3/schedules/{id}/custom_shifts/{custom_shift_id}:
+      create: {envelope: custom_shifts/0}
+      update:
+        request:
+          custom_shift: {type: custom_shift, start_time: "{start_time}", end_time: "{end_time}", assignments: "{assignments}"}
+      createOnly: []
   # A session configuration is one per type (mobile or web), named by ?type=
   # on every call, so an object never touches the other type's.
   queryFields:

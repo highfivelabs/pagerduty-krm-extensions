@@ -5,14 +5,14 @@ Kubernetes kinds for the PagerDuty configuration that Terraform's
 
 By the numbers: `PagerDuty/pagerduty` is the #30 Terraform provider by downloads
 (164,117,336); version 3.37.0 has 51 resources. Operators
-cover 0. This repository adds **58 kinds**: **46** standing in for
+cover 0. This repository adds **69 kinds**: **46** standing in for
 **46 of them**, each listed below with its Terraform equivalent (the 5 it
-does not cover, and why, are under "Not covered"), and **12** for API
+does not cover, and why, are under "Not covered"), and **23** for API
 resources Terraform has no type for ([below](#kinds-without-a-terraform-type)).
 
 **Limits.** Request and response bodies are wrapped in the resource's name ({"service": {...}}); the spec holds the inner object.
 
-**Readiness: 27 of 58 kinds also proven against the real API** (a PagerDuty
+**Readiness: 27 of 69 kinds also proven against the real API** (a PagerDuty
 developer account). Every kind passes create, update, drift repair and delete
 against a fake built from the same descriptors (`TestEveryKindOnFake`). The
 kinds in `hack/live/live.yaml` run the same steps against the real API
@@ -187,14 +187,22 @@ and pass `--groups` to the manager.
 | `maintenance.pagerduty.hfl.dev/v1alpha1` `MaintenanceWindow` | `pagerduty_maintenance_window` | crud | `GET /maintenance_windows/{id}` |
 | `schedule.pagerduty.hfl.dev/v1alpha1` `Schedule` | `pagerduty_schedule` | crud | `GET /schedules/{id}` |
 | `schedulev2.pagerduty.hfl.dev/v1alpha1` `Schedulev2` | `pagerduty_schedulev2` | crud | `GET /v3/schedules/{id}` |
+| `schedulev2.pagerduty.hfl.dev/v1alpha1` `Schedulev2CustomShift` | — | crud | `GET /v3/schedules/{id}/custom_shifts/{custom_shift_id}` |
+| `schedulev2.pagerduty.hfl.dev/v1alpha1` `Schedulev2Override` | — | crud | `GET /v3/schedules/{id}/overrides/{override_id}` |
+| `schedulev2.pagerduty.hfl.dev/v1alpha1` `Schedulev2Rotation` | — | crud | `GET /v3/schedules/{id}/rotations/{rotation_id}` |
+| `schedulev2.pagerduty.hfl.dev/v1alpha1` `Schedulev2RotationEvent` | — | crud | `GET /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}` |
 | `service.pagerduty.hfl.dev/v1alpha1` `BusinessServiceDependency` | `pagerduty_service_dependency` | crud | `GET /service_dependencies/business_services/{dependentId}` (finds `id`) |
 | `service.pagerduty.hfl.dev/v1alpha1` `Service` | `pagerduty_service` | crud | `GET /services/{id}` |
 | `service.pagerduty.hfl.dev/v1alpha1` `ServiceCustomField` | `pagerduty_service_custom_field` | crud | `GET /services/custom_fields/{field_id}` |
+| `service.pagerduty.hfl.dev/v1alpha1` `ServiceCustomFieldOption` | — | crud | `GET /services/custom_fields/{field_id}/field_options/{field_option_id}` |
 | `service.pagerduty.hfl.dev/v1alpha1` `ServiceCustomFieldValue` | `pagerduty_service_custom_field_value` | settings | `GET /services/{id}/custom_fields/values` |
 | `service.pagerduty.hfl.dev/v1alpha1` `ServiceIntegration` | `pagerduty_service_integration` | crud | `GET /services/{id}/integrations/{integration_id}` |
 | `service.pagerduty.hfl.dev/v1alpha1` `TechnicalServiceDependency` | `pagerduty_service_dependency` | crud | `GET /service_dependencies/technical_services/{dependentId}` (finds `id`) |
 | `session.pagerduty.hfl.dev/v1alpha1` `SessionConfiguration` | — | upsert | `GET /session_configurations?type={type}` |
 | `slack.pagerduty.hfl.dev/v1alpha1` `SlackConnection` | `pagerduty_slack_connection` | crud | `GET /workspaces/{slack_team_id}/connections/{connection_id}` |
+| `status.pagerduty.hfl.dev/v1alpha1` `StatusPagePost` | — | crud | `GET /status_pages/{id}/posts/{post_id}` |
+| `status.pagerduty.hfl.dev/v1alpha1` `StatusPageSubscription` | — | crud | `GET /status_pages/{id}/subscriptions/{subscription_id}` |
+| `status.pagerduty.hfl.dev/v1alpha1` `StatusUpdateTemplate` | — | crud | `GET /templates/{id}` |
 | `tag.pagerduty.hfl.dev/v1alpha1` `Tag` | `pagerduty_tag` | crud | `GET /tags/{id}` |
 | `tag.pagerduty.hfl.dev/v1alpha1` `TagAssignment` | `pagerduty_tag_assignment` | assoc | `GET /{entity_type}/{id}/tags` |
 | `team.pagerduty.hfl.dev/v1alpha1` `Team` | `pagerduty_team` | crud | `GET /teams/{id}` |
@@ -203,7 +211,10 @@ and pass `--groups` to the manager.
 | `user.pagerduty.hfl.dev/v1alpha1` `UserContactMethod` | `pagerduty_user_contact_method` | crud | `GET /users/{id}/contact_methods/{contact_method_id}` |
 | `user.pagerduty.hfl.dev/v1alpha1` `UserHandoffNotificationRule` | `pagerduty_user_handoff_notification_rule` | crud | `GET /users/{id}/oncall_handoff_notification_rules/{oncall_handoff_notification_rule_id}` |
 | `user.pagerduty.hfl.dev/v1alpha1` `UserNotificationRule` | `pagerduty_user_notification_rule` | crud | `GET /users/{id}/notification_rules/{notification_rule_id}` |
+| `user.pagerduty.hfl.dev/v1alpha1` `UserStatusUpdateNotificationRule` | — | crud | `GET /users/{id}/status_update_notification_rules` |
+| `webhook.pagerduty.hfl.dev/v1alpha1` `WebhookOauthClient` | — | crud | `GET /webhook_subscriptions/oauth_clients/{id}` |
 | `webhook.pagerduty.hfl.dev/v1alpha1` `WebhookSubscription` | `pagerduty_webhook_subscription` | crud | `GET /webhook_subscriptions/{id}` |
+| `workflow.pagerduty.hfl.dev/v1alpha1` `WorkflowIntegrationConnection` | — | crud | `GET /workflows/integrations/{integration_id}/connections/{id}` |
 
 `BusinessServiceSubscriber` and `TagAssignment` are links: made by a POST of
 a one-element list (`{"subscribers": [...]}`; `change_tags`'
@@ -216,7 +227,7 @@ reference); only the id is compared with what the read answers.
 
 ## Kinds without a Terraform type
 
-12 kinds cover API resources Terraform has no type for (a dash in the table
+23 kinds cover API resources Terraform has no type for (a dash in the table
 above). What to know before using them:
 
 - **`IpAllowList` can lock people out.** An enabled list that leaves out an
@@ -227,9 +238,25 @@ above). What to know before using them:
   included, ends the existing sessions of its `type` (`mobile` or `web`).
   `idle_session_ttl` is sent when the spec changes and not compared for drift,
   because PagerDuty documents a lower limit for reading it than for writing it.
-  Set both times: PagerDuty requires them.
   Keep one object per type. Deleting the object deletes that type's
   configuration.
+- **`StatusPagePost` publishes.** Creating it posts to the status page, and
+  an update in `spec.updates` with `notify_subscribers: true` is sent to
+  subscribers, again if the post is deleted in PagerDuty and made anew.
+  `updates` are sent only at creation. Use it for work declared ahead, such as
+  planned maintenance. A `StatusPageSubscription` may send its `contact` a
+  confirmation.
+- **Schedules.** A `Schedulev2Rotation` has no settings; its
+  `Schedulev2RotationEvent`s (at most five) say who is on call. Deleting a
+  rotation removes its events, including any made outside Kubernetes.
+  PagerDuty limits changes by time: a past event cannot be changed, an active
+  one takes only `effective_until`, and a past `effective_since` is moved to
+  now, as is an override's past `start_time` (neither is compared for drift).
+  Before you change a started override's `end_time`, set `start_time` to the
+  time PagerDuty shows, or it may refuse the change.
+  A `Schedulev2CustomShift` that has started is ended rather than removed, and one that has ended stays. A
+  `Schedulev2Override` names one of `rotation_id` or `custom_shift_id`, set
+  at creation.
 - **Settings.** `EventEnrichmentDefault` (which enrichment is the account's
   default; keep one object), `EventEnrichmentRuleSet` (the whole rule set of
   one enrichment: a write replaces it) and
@@ -246,14 +273,19 @@ above). What to know before using them:
   removes the schemas made from its tables and stops the sync. Its tables are
   made with their sync off: enable each one in PagerDuty before it holds data.
 - **Credentials.** PagerDuty never reads back a
-  `EventEnrichmentServicenowCredential`'s `password`, so it is sent when the
-  spec changes and not compared for drift. Set it from a Secret with
-  `secretRefs: {password: {name, key}}`; the CRD accepts that in place of
-  the field.
+  `EventEnrichmentServicenowCredential`'s `password`, a
+  `WebhookOauthClient`'s `client_secret` or a
+  `WorkflowIntegrationConnection`'s `secrets`, so each is sent when the spec
+  changes and not compared for drift. Set them from a Secret, for example
+  `secretRefs: {password: {name, key}}` or `{"secrets.token": {name, key}}`.
+  A connection needs `secrets`, though the CRD does not refuse an object
+  without them.
 - **Fields fixed at creation.** A change is reported as drift; delete and make
   the object again: an `EventEnrichmentSchema`'s `fields` and
-  `integration_type` (its name and description can change), and every field of
-  an `EventEnrichmentServicenowIntegration`. A schema made again has a new ID
+  `integration_type` (its name and description can change), every field of an
+  `EventEnrichmentServicenowIntegration` and of a `StatusPageSubscription`,
+  a `StatusPagePost`'s `updates` and a `Schedulev2Override`'s `rotation_id`
+  and `custom_shift_id`. An `EventEnrichmentSchema` made again has a new ID
   and none of its records.
 
 ## Not covered

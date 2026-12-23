@@ -1942,6 +1942,232 @@ kinds:
   serverFields:
     type: ip_allow_list
   readiness: fake
+- kind: Schedulev2CustomShift
+  group: schedulev2.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: schedulev2customshifts
+  shape: crud
+  create:
+    method: POST
+    path: /v3/schedules/{id}/custom_shifts
+    envelope: custom_shifts/0
+  read:
+    method: GET
+    path: /v3/schedules/{id}/custom_shifts/{custom_shift_id}
+  update:
+    method: PUT
+    path: /v3/schedules/{id}/custom_shifts/{custom_shift_id}
+    request:
+      custom_shift:
+        type: custom_shift
+        start_time: "{start_time}"
+        end_time: "{end_time}"
+        assignments: "{assignments}"
+  delete:
+    method: DELETE
+    path: /v3/schedules/{id}/custom_shifts/{custom_shift_id}
+    ok:
+    - 400
+  params:
+  - name: id
+    field: scheduleID
+  id:
+    param: custom_shift_id
+    from: id
+  createOnly: []
+  envelope: custom_shift
+  bodyEnvelope: custom_shifts
+  bodyArray: true
+  terraform: []
+  sample:
+    scheduleID: example-id
+    type: custom_shift
+    start_time: '2030-01-10T02:00:00Z'
+    end_time: '2030-01-10T10:00:00Z'
+    assignments:
+    - type: shift_assignment
+      member:
+        type: user_member
+        user_id: PUSER
+  serverFields:
+    html_url: https://example.com/
+    self: https://example.com/
+  readiness: fake
+- kind: Schedulev2Override
+  group: schedulev2.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: schedulev2overrides
+  shape: crud
+  create:
+    method: POST
+    path: /v3/schedules/{id}/overrides
+    envelope: overrides/0
+  read:
+    method: GET
+    path: /v3/schedules/{id}/overrides/{override_id}
+  update:
+    method: PUT
+    path: /v3/schedules/{id}/overrides/{override_id}
+    request:
+      override:
+        type: override_shift
+        start_time: "{start_time}"
+        end_time: "{end_time}"
+        overridden_member: "{overridden_member}"
+        overriding_member: "{overriding_member}"
+  delete:
+    method: DELETE
+    path: /v3/schedules/{id}/overrides/{override_id}
+  params:
+  - name: id
+    field: scheduleID
+  id:
+    param: override_id
+    from: id
+  writeOnly:
+  - start_time
+  createOnly:
+  - custom_shift_id
+  - rotation_id
+  envelope: override
+  bodyEnvelope: overrides
+  bodyArray: true
+  terraform: []
+  sample:
+    scheduleID: example-id
+    start_time: '2030-01-10T02:00:00Z'
+    end_time: '2030-01-10T10:00:00Z'
+    overridden_member:
+      type: user_member
+      user_id: PUSER
+    overriding_member:
+      type: user_member
+      user_id: POTHER
+    rotation_id: PROTATION
+  serverFields:
+    html_url: https://example.com/
+    self: https://example.com/
+  readiness: fake
+- kind: Schedulev2Rotation
+  group: schedulev2.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: schedulev2rotations
+  shape: crud
+  create:
+    method: POST
+    path: /v3/schedules/{id}/rotations
+  read:
+    method: GET
+    path: /v3/schedules/{id}/rotations/{rotation_id}
+  delete:
+    method: DELETE
+    path: /v3/schedules/{id}/rotations/{rotation_id}
+  params:
+  - name: id
+    field: scheduleID
+  id:
+    param: rotation_id
+    from: id
+  envelope: rotation
+  terraform: []
+  sample:
+    scheduleID: example-id
+  serverFields:
+    events: []
+    html_url: https://example.com/
+    self: https://example.com/
+    type: schedule_rotation
+  readiness: fake
+- kind: Schedulev2RotationEvent
+  group: schedulev2.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: schedulev2rotationevents
+  shape: crud
+  create:
+    method: POST
+    path: /v3/schedules/{id}/rotations/{rotation_id}/events
+  read:
+    method: GET
+    path: /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}
+  update:
+    method: PUT
+    path: /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}
+  delete:
+    method: DELETE
+    path: /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}
+  params:
+  - name: id
+    field: scheduleID
+  - name: rotation_id
+    field: rotationID
+  id:
+    param: event_id
+    from: id
+  writeOnly:
+  - effective_since
+  envelope: event
+  bodyEnvelope: event
+  terraform: []
+  sample:
+    scheduleID: example-id
+    rotationID: example-rotation-id
+    name: weekdays
+    start_time:
+      date_time: '2030-01-07T09:00:00Z'
+      time_zone: America/Chicago
+    end_time:
+      date_time: '2030-01-07T17:00:00Z'
+      time_zone: America/Chicago
+    effective_since: '2030-01-07T09:00:00Z'
+    recurrence:
+    - RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR
+    assignment_strategy:
+      type: rotating_member_assignment_strategy
+      shifts_per_member: 1
+      members:
+      - type: user_member
+        user_id: PUSER
+  serverFields:
+    html_url: https://example.com/
+    self: https://example.com/
+    type: schedule_event
+  readiness: fake
+- kind: ServiceCustomFieldOption
+  group: service.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: servicecustomfieldoptions
+  shape: crud
+  create:
+    method: POST
+    path: /services/custom_fields/{field_id}/field_options
+  read:
+    method: GET
+    path: /services/custom_fields/{field_id}/field_options/{field_option_id}
+  update:
+    method: PUT
+    path: /services/custom_fields/{field_id}/field_options/{field_option_id}
+  delete:
+    method: DELETE
+    path: /services/custom_fields/{field_id}/field_options/{field_option_id}
+  params:
+  - name: field_id
+    field: fieldID
+  id:
+    param: field_option_id
+    from: id
+  envelope: field_option
+  bodyEnvelope: field_option
+  terraform: []
+  sample:
+    fieldID: example-field-id
+    data:
+      data_type: string
+      value: example-value
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    type: field_option
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
 - kind: SessionConfiguration
   group: session.pagerduty.hfl.dev
   version: v1alpha1
@@ -1976,6 +2202,257 @@ kinds:
     idle_session_ttl: 600
   serverFields:
     type: web
+  readiness: fake
+- kind: StatusPagePost
+  group: status.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: statuspageposts
+  shape: crud
+  create:
+    method: POST
+    path: /status_pages/{id}/posts
+  read:
+    method: GET
+    path: /status_pages/{id}/posts/{post_id}
+  update:
+    method: PUT
+    path: /status_pages/{id}/posts/{post_id}
+  delete:
+    method: DELETE
+    path: /status_pages/{id}/posts/{post_id}
+  params:
+  - name: id
+    field: status_page.id
+    inBody: true
+  id:
+    param: post_id
+    from: id
+  writeOnly:
+  - updates
+  createOnly:
+  - updates
+  envelope: post
+  bodyEnvelope: post
+  terraform: []
+  sample:
+    type: status_page_post
+    title: Database maintenance
+    post_type: maintenance
+    starts_at: '2030-01-10T02:00:00Z'
+    ends_at: '2030-01-10T03:00:00Z'
+    updates:
+    - type: status_page_post_update
+      message: Planned database maintenance.
+      status:
+        id: PSTATUS
+        type: status_page_status
+      severity:
+        id: PSEVERITY
+        type: status_page_severity
+      impacted_services: []
+      update_frequency_ms: null
+      notify_subscribers: false
+    status_page:
+      id: PSTATUSPAGE
+      type: status_page
+  serverFields:
+    linked_resource:
+      id: example-id
+    postmortem:
+      id: example-id
+    self: example-self
+  readiness: fake
+- kind: StatusPageSubscription
+  group: status.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: statuspagesubscriptions
+  shape: crud
+  create:
+    method: POST
+    path: /status_pages/{id}/subscriptions
+  read:
+    method: GET
+    path: /status_pages/{id}/subscriptions/{subscription_id}
+  delete:
+    method: DELETE
+    path: /status_pages/{id}/subscriptions/{subscription_id}
+  params:
+  - name: id
+    field: status_page.id
+    inBody: true
+  id:
+    param: subscription_id
+    from: id
+  envelope: subscription
+  bodyEnvelope: subscription
+  terraform: []
+  sample:
+    channel: webhook
+    contact: https://hooks.example.com/status
+    subscribable_object:
+      id: PSTATUSPAGE
+      type: status_page
+    status_page:
+      id: PSTATUSPAGE
+      type: status_page
+    type: status_page_subscription
+  serverFields:
+    self: example-self
+    status: active
+  readiness: fake
+- kind: StatusUpdateTemplate
+  group: status.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: statusupdatetemplates
+  shape: crud
+  create:
+    method: POST
+    path: /templates
+  read:
+    method: GET
+    path: /templates/{id}
+  update:
+    method: PUT
+    path: /templates/{id}
+  delete:
+    method: DELETE
+    path: /templates/{id}
+  id:
+    param: id
+    from: id
+  envelope: template
+  bodyEnvelope: template
+  terraform: []
+  sample:
+    template_type: status_update
+    name: incident-update
+    templated_fields:
+      email_subject: Incident update
+      message: We are investigating.
+  serverFields:
+    created_by:
+      id: example-id
+      type: user_reference
+    html_url: https://example.com/
+    self: https://example.com/
+    summary: example-summary
+    type: template
+    updated_by:
+      id: example-id
+      type: user_reference
+  readiness: fake
+- kind: UserStatusUpdateNotificationRule
+  group: user.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: userstatusupdatenotificationrules
+  shape: crud
+  create:
+    method: POST
+    path: /users/{id}/status_update_notification_rules
+  read:
+    method: GET
+    path: /users/{id}/status_update_notification_rules
+    find:
+      list: status_update_notification_rules
+      field: id
+      param: status_update_notification_rule_id
+  update:
+    method: PUT
+    path: /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}
+  delete:
+    method: DELETE
+    path: /users/{id}/status_update_notification_rules/{status_update_notification_rule_id}
+  params:
+  - name: id
+    field: userID
+  id:
+    param: status_update_notification_rule_id
+    from: id
+  envelope: status_update_notification_rule
+  bodyEnvelope: status_update_notification_rule
+  terraform: []
+  sample:
+    userID: example-id
+    contact_method:
+      id: PCONTACT
+      type: email_contact_method_reference
+  readiness: fake
+- kind: WebhookOauthClient
+  group: webhook.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: webhookoauthclients
+  shape: crud
+  create:
+    method: POST
+    path: /webhook_subscriptions/oauth_clients
+  read:
+    method: GET
+    path: /webhook_subscriptions/oauth_clients/{id}
+  update:
+    method: PUT
+    path: /webhook_subscriptions/oauth_clients/{id}
+  delete:
+    method: DELETE
+    path: /webhook_subscriptions/oauth_clients/{id}
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - client_secret
+  envelope: oauth_client
+  bodyEnvelope: oauth_client
+  terraform: []
+  sample:
+    name: webhook-client
+    client_id: example-client-id
+    client_secret: oauth-secret-id
+    token_url: https://auth.example.com/oauth/token
+    grant_type: client_credentials
+  serverFields:
+    status: active
+    type: oauth_client
+  readiness: fake
+- kind: WorkflowIntegrationConnection
+  group: workflow.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: workflowintegrationconnections
+  shape: crud
+  create:
+    method: POST
+    path: /workflows/integrations/{integration_id}/connections
+  read:
+    method: GET
+    path: /workflows/integrations/{integration_id}/connections/{id}
+  update:
+    method: PATCH
+    path: /workflows/integrations/{integration_id}/connections/{id}
+  delete:
+    method: DELETE
+    path: /workflows/integrations/{integration_id}/connections/{id}
+  params:
+  - name: integration_id
+    field: integrationID
+  id:
+    param: id
+    from: id
+  writeOnly:
+  - secrets
+  terraform: []
+  sample:
+    integrationID: example-integration-id
+    name: example-connection
+    secrets:
+      token: example-token
+    service_url: https://service.example.com
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: {}
+    health: {}
+    html_url: https://example.com/
+    integration_id: example-integration-id
+    self: https://example.com/
+    summary: example-summary
+    type: example-type
   readiness: fake
 - kind: BusinessServiceDependency
   group: service.pagerduty.hfl.dev

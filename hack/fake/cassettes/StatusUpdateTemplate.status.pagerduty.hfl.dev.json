@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/templates",
+      "body": "{\"template\":{\"name\":\"incident-update\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"}}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"incident-update\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"incident-update\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"incident-update\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/templates/270000047",
+      "body": "{\"template\":{\"name\":\"changed-name\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"changed-name\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"changed-name\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/templates/270000047",
+      "body": "{\"template\":{\"name\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"hfl-live-drift\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"hfl-live-drift\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/templates/270000047",
+      "body": "{\"template\":{\"name\":\"changed-name\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"changed-name\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"template\":{\"created_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"},\"html_url\":\"https://example.com/\",\"id\":270000047,\"name\":\"changed-name\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"template_type\":\"status_update\",\"templated_fields\":{\"email_subject\":\"Incident update\",\"message\":\"We are investigating.\"},\"type\":\"template\",\"updated_by\":{\"id\":\"example-id\",\"type\":\"user_reference\"}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/templates/270000047",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/templates/270000047",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

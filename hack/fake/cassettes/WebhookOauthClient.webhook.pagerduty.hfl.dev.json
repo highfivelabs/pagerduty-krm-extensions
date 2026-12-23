@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/webhook_subscriptions/oauth_clients",
+      "body": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"client_secret\":\"{{redacted}}\",\"grant_type\":\"client_credentials\",\"name\":\"webhook-client\",\"token_url\":\"https://auth.example.com/oauth/token\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"client_credentials\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"client_credentials\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"client_credentials\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "body": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"client_secret\":\"{{redacted}}\",\"grant_type\":\"changed-grant_type\",\"name\":\"webhook-client\",\"token_url\":\"https://auth.example.com/oauth/token\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"changed-grant_type\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"changed-grant_type\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "body": "{\"oauth_client\":{\"grant_type\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"hfl-live-drift\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"hfl-live-drift\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "body": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"client_secret\":\"{{redacted}}\",\"grant_type\":\"changed-grant_type\",\"name\":\"webhook-client\",\"token_url\":\"https://auth.example.com/oauth/token\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"changed-grant_type\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"oauth_client\":{\"client_id\":\"example-client-id\",\"grant_type\":\"changed-grant_type\",\"id\":270000049,\"name\":\"webhook-client\",\"status\":\"active\",\"token_url\":\"https://auth.example.com/oauth/token\",\"type\":\"oauth_client\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_subscriptions/oauth_clients/270000049",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

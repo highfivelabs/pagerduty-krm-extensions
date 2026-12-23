@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events",
+      "body": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"effective_since\":\"2030-01-07T09:00:00Z\",\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"name\":\"weekdays\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"}}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"weekdays\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"weekdays\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"weekdays\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "body": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"effective_since\":\"2030-01-07T09:00:00Z\",\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "body": "{\"event\":{\"name\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"hfl-live-drift\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"hfl-live-drift\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "body": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"effective_since\":\"2030-01-07T09:00:00Z\",\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event\":{\"assignment_strategy\":{\"members\":[{\"type\":\"user_member\",\"user_id\":\"PUSER\"}],\"shifts_per_member\":1,\"type\":\"rotating_member_assignment_strategy\"},\"end_time\":{\"date_time\":\"2030-01-07T17:00:00Z\",\"time_zone\":\"America/Chicago\"},\"html_url\":\"https://example.com/\",\"id\":270000043,\"name\":\"changed-name\",\"recurrence\":[\"RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR\"],\"self\":\"https://example.com/\",\"start_time\":{\"date_time\":\"2030-01-07T09:00:00Z\",\"time_zone\":\"America/Chicago\"},\"type\":\"schedule_event\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/rotations/example-rotation-id/events/270000043",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}
