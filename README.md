@@ -5,13 +5,14 @@ Kubernetes kinds for the PagerDuty configuration that Terraform's
 
 By the numbers: `PagerDuty/pagerduty` is the #30 Terraform provider by downloads
 (164,117,336); version 3.37.0 has 51 resources. Operators
-cover 0. This repository adds **46 kinds** standing in for
-**46 of them**. Each gap kind is listed below with its Terraform equivalent;
-the 5 it does not cover, and why, are under "Not covered".
+cover 0. This repository adds **58 kinds**: **46** standing in for
+**46 of them**, each listed below with its Terraform equivalent (the 5 it
+does not cover, and why, are under "Not covered"), and **12** for API
+resources Terraform has no type for ([below](#kinds-without-a-terraform-type)).
 
 **Limits.** Request and response bodies are wrapped in the resource's name ({"service": {...}}); the spec holds the inner object.
 
-**Readiness: 27 of 46 kinds also proven against the real API** (a PagerDuty
+**Readiness: 27 of 58 kinds also proven against the real API** (a PagerDuty
 developer account). Every kind passes create, update, drift repair and delete
 against a fake built from the same descriptors (`TestEveryKindOnFake`). The
 kinds in `hack/live/live.yaml` run the same steps against the real API
@@ -21,12 +22,13 @@ passed `live`. Treat the others as untested against the real API.
 `ServiceIntegration`, `Enablement`, `BusinessServiceDependency` and
 `TechnicalServiceDependency` are in `live.yaml` but not yet run live (`Enablement`'s only feature, AIOps, is a paid add-on; the API
 documents that an account without it still reads and sets the switch, with
-a warning). Why each of the 12 others is not run: Automation Actions (5 kinds) is a paid add-on the developer
+a warning). Why each of the 12 other Terraform-equivalent kinds is not run: Automation Actions (5 kinds) is a paid add-on the developer
 account lacks; the user kinds (4) and `TeamMembership` need a test user, and
 the account allows only its own domain's (deliverable) addresses; an incident
 type cannot be deleted, so each run would leave one behind; a Slack
 connection needs a Slack workspace connected to the account. `hack/live/live.yaml`
-lists every kind, with why each one not run is skipped.
+lists every one of those kinds, with why each one not run is skipped. The
+kinds without a Terraform type are not in it and have not been run live.
 
 **PagerDuty specifics.** `type` (`tag`, `service`, ...) is defaulted in each
 CRD and sent, as PagerDuty requires it. Custom fields' `name`, `data_type`
@@ -152,16 +154,26 @@ and pass `--groups` to the manager.
 | `automation.pagerduty.hfl.dev/v1alpha1` `AutomationActionsRunner` | `pagerduty_automation_actions_runner` | crud | `GET /automation_actions/runners/{id}` |
 | `automation.pagerduty.hfl.dev/v1alpha1` `AutomationActionsRunnerTeamAssociation` | `pagerduty_automation_actions_runner_team_association` | crud | `GET /automation_actions/runners/{id}/teams/{team_id}` |
 | `business.pagerduty.hfl.dev/v1alpha1` `BusinessService` | `pagerduty_business_service` | crud | `GET /business_services/{id}` |
+| `business.pagerduty.hfl.dev/v1alpha1` `BusinessServicePriorityThreshold` | — | upsert | `GET /business_services/priority_thresholds` |
 | `business.pagerduty.hfl.dev/v1alpha1` `BusinessServiceSubscriber` | `pagerduty_business_service_subscriber` | assoc | `GET /business_services/{id}/subscribers` |
 | `enablement.pagerduty.hfl.dev/v1alpha1` `Enablement` | `pagerduty_enablement` (services) | settings | `GET /services/{id}/enablements` (the entry whose `feature` is `{feature_name}`) |
 | `escalation.pagerduty.hfl.dev/v1alpha1` `EscalationPolicy` | `pagerduty_escalation_policy` | crud | `GET /escalation_policies/{id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichment` | — | crud | `GET /enrichment/event_enrichments/{id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichmentDefault` | — | settings | `GET /enrichment/event_enrichments/default` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichmentRuleSet` | — | settings | `GET /enrichment/event_enrichments/{id}/rules` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichmentSchema` | — | crud | `GET /enrichment/schemas/{schema_id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichmentServicenowCredential` | — | crud | `GET /enrichment/integrations/servicenow/credentials/{credentials_id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventEnrichmentServicenowIntegration` | — | crud | `GET /enrichment/integrations/servicenow/{integration_id}` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestration` | `pagerduty_event_orchestration` | crud | `GET /event_orchestrations/{id}` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationGlobal` | `pagerduty_event_orchestration_global` | settings | `GET /event_orchestrations/{id}/global` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationGlobalCacheVariable` | `pagerduty_event_orchestration_global_cache_variable` | crud | `GET /event_orchestrations/{id}/cache_variables/{cache_variable_id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationGlobalCacheVariableValue` | — | upsert | `GET /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationIntegration` | `pagerduty_event_orchestration_integration` | crud | `GET /event_orchestrations/{id}/integrations/{integration_id}` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationRouter` | `pagerduty_event_orchestration_router` | settings | `GET /event_orchestrations/{id}/router` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationService` | `pagerduty_event_orchestration_service` | settings | `GET /event_orchestrations/services/{service_id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationServiceActivation` | — | settings | `GET /event_orchestrations/services/{service_id}/active` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationServiceCacheVariable` | `pagerduty_event_orchestration_service_cache_variable` | crud | `GET /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}` |
+| `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationServiceCacheVariableValue` | — | upsert | `GET /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data` |
 | `event.pagerduty.hfl.dev/v1alpha1` `EventOrchestrationUnrouted` | `pagerduty_event_orchestration_unrouted` | settings | `GET /event_orchestrations/{id}/unrouted` |
 | `extension.pagerduty.hfl.dev/v1alpha1` `Extension` | `pagerduty_extension`, `pagerduty_extension_servicenow` | crud | `GET /extensions/{id}` |
 | `incident.pagerduty.hfl.dev/v1alpha1` `IncidentCustomField` | `pagerduty_incident_custom_field` | crud | `GET /incidents/custom_fields/{field_id}` |
@@ -170,6 +182,7 @@ and pass `--groups` to the manager.
 | `incident.pagerduty.hfl.dev/v1alpha1` `IncidentTypeCustomField` | `pagerduty_incident_type_custom_field` | crud | `GET /incidents/types/{type_id_or_name}/custom_fields/{field_id}` |
 | `incident.pagerduty.hfl.dev/v1alpha1` `IncidentWorkflow` | `pagerduty_incident_workflow` | crud | `GET /incident_workflows/{id}` |
 | `incident.pagerduty.hfl.dev/v1alpha1` `IncidentWorkflowTrigger` | `pagerduty_incident_workflow_trigger` | crud | `GET /incident_workflows/triggers/{id}` |
+| `ip.pagerduty.hfl.dev/v1alpha1` `IpAllowList` | — | crud | `GET /ip_allow_lists/{id}` |
 | `jira.pagerduty.hfl.dev/v1alpha1` `JiraCloudAccountMappingRule` | `pagerduty_jira_cloud_account_mapping_rule` | crud | `GET /integration-jira-cloud/accounts_mappings/{id}/rules/{rule_id}` |
 | `maintenance.pagerduty.hfl.dev/v1alpha1` `MaintenanceWindow` | `pagerduty_maintenance_window` | crud | `GET /maintenance_windows/{id}` |
 | `schedule.pagerduty.hfl.dev/v1alpha1` `Schedule` | `pagerduty_schedule` | crud | `GET /schedules/{id}` |
@@ -180,6 +193,7 @@ and pass `--groups` to the manager.
 | `service.pagerduty.hfl.dev/v1alpha1` `ServiceCustomFieldValue` | `pagerduty_service_custom_field_value` | settings | `GET /services/{id}/custom_fields/values` |
 | `service.pagerduty.hfl.dev/v1alpha1` `ServiceIntegration` | `pagerduty_service_integration` | crud | `GET /services/{id}/integrations/{integration_id}` |
 | `service.pagerduty.hfl.dev/v1alpha1` `TechnicalServiceDependency` | `pagerduty_service_dependency` | crud | `GET /service_dependencies/technical_services/{dependentId}` (finds `id`) |
+| `session.pagerduty.hfl.dev/v1alpha1` `SessionConfiguration` | — | upsert | `GET /session_configurations?type={type}` |
 | `slack.pagerduty.hfl.dev/v1alpha1` `SlackConnection` | `pagerduty_slack_connection` | crud | `GET /workspaces/{slack_team_id}/connections/{connection_id}` |
 | `tag.pagerduty.hfl.dev/v1alpha1` `Tag` | `pagerduty_tag` | crud | `GET /tags/{id}` |
 | `tag.pagerduty.hfl.dev/v1alpha1` `TagAssignment` | `pagerduty_tag_assignment` | assoc | `GET /{entity_type}/{id}/tags` |
@@ -199,6 +213,48 @@ element to `.../unsubscribe` or in `change_tags`' `{"remove": [...]}`. A
 `escalation_policies`) and `spec.entityID`, and its tag as a reference:
 `type: tag_reference` and the tag's `id` (the remove takes only a
 reference); only the id is compared with what the read answers.
+
+## Kinds without a Terraform type
+
+12 kinds cover API resources Terraform has no type for (a dash in the table
+above). What to know before using them:
+
+- **`IpAllowList` can lock people out.** An enabled list that leaves out an
+  address your users or this controller connect from blocks it. Create it
+  with `state: disabled`, check the ranges, then enable it. An update
+  replaces the whole list.
+- **`SessionConfiguration` signs people out.** Every write, drift repair
+  included, ends the existing sessions of its `type` (`mobile` or `web`).
+  `idle_session_ttl` is sent when the spec changes and not compared for drift,
+  because PagerDuty documents a lower limit for reading it than for writing it.
+  Set both times: PagerDuty requires them.
+  Keep one object per type. Deleting the object deletes that type's
+  configuration.
+- **Settings.** `EventEnrichmentDefault` (which enrichment is the account's
+  default; keep one object), `EventEnrichmentRuleSet` (the whole rule set of
+  one enrichment: a write replaces it) and
+  `EventOrchestrationServiceActivation` (whether a service's orchestration is
+  used). Deleting the object leaves the setting as it is.
+- **Deleting the object removes the value**, even one that was there before
+  the object: `BusinessServicePriorityThreshold` (one per account) and the
+  external data of `EventOrchestrationGlobalCacheVariableValue` and
+  `EventOrchestrationServiceCacheVariableValue`, which takes a string, a
+  number or a boolean.
+- **Event enrichment** APIs are in PagerDuty's Early Access and can change.
+  An account has at most one `EventEnrichmentServicenowCredential` and one
+  `EventEnrichmentServicenowIntegration`. Deleting the integration also
+  removes the schemas made from its tables and stops the sync. Its tables are
+  made with their sync off: enable each one in PagerDuty before it holds data.
+- **Credentials.** PagerDuty never reads back a
+  `EventEnrichmentServicenowCredential`'s `password`, so it is sent when the
+  spec changes and not compared for drift. Set it from a Secret with
+  `secretRefs: {password: {name, key}}`; the CRD accepts that in place of
+  the field.
+- **Fields fixed at creation.** A change is reported as drift; delete and make
+  the object again: an `EventEnrichmentSchema`'s `fields` and
+  `integration_type` (its name and description can change), and every field of
+  an `EventEnrichmentServicenowIntegration`. A schema made again has a new ID
+  and none of its records.
 
 ## Not covered
 

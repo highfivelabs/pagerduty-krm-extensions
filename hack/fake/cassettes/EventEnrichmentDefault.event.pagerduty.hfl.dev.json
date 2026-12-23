@@ -1,0 +1,110 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"self\":\"https://example.com/\",\"summary\":\"example-summary\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"self\":\"https://example.com/\",\"summary\":\"example-summary\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/default",
+      "body": "{\"default\":{\"id\":\"0f4a1c2e-1111-4222-8333-444455556666\",\"type\":\"event_enrichment_reference\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"0f4a1c2e-1111-4222-8333-444455556666\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"0f4a1c2e-1111-4222-8333-444455556666\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"0f4a1c2e-1111-4222-8333-444455556666\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/default",
+      "body": "{\"default\":{\"id\":\"changed-id\",\"type\":\"event_enrichment_reference\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"changed-id\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"changed-id\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/default",
+      "body": "{\"default\":{\"id\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"hfl-live-drift\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"hfl-live-drift\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/default",
+      "body": "{\"default\":{\"id\":\"changed-id\",\"type\":\"event_enrichment_reference\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"changed-id\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/default",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"changed-id\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/default",
+      "body": "{\"default\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"default\":{\"id\":\"changed-id\",\"self\":\"https://example.com/\",\"summary\":\"example-summary\",\"type\":\"event_enrichment_reference\"}}\n"
+    }
+  ]
+}

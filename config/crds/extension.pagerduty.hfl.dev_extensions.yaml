@@ -56,10 +56,10 @@ spec:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               extension_schema:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               config:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true

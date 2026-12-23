@@ -6,6 +6,19 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 "$here/fetch-specs.sh"
-python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/krmgen.py" "$here/vendor.yaml" "$root"
-python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/examples.py" "$root"
+runtime=${RUNTIME:-$root/../krm-rest-runtime}
+# Apply the API-only extension to a copy of the pinned generator, the patch
+# cloudflare-krm-extensions uses too, with one line changed here: apiSamples may
+# also set a queryFields field (SessionConfiguration's type).
+# Temporary: HFL-1640 moves it into krm-rest-runtime and deletes the patch.
+generator=$(mktemp -d)
+trap 'rm -rf "$generator"' EXIT
+cp "$runtime"/gen/*.py "$generator/"
+patch -s -f -F 0 -d "$generator" -p1 < "$here/api-kinds.patch"
+# Keep the fields of a reference the spec marks wholly read-only (a service's
+# escalation_policy), which the API server would drop otherwise.
+# Temporary: HFL-1715 moves it into krm-rest-runtime and deletes the patch.
+patch -s -f -F 0 -d "$generator" -p1 < "$here/reference-fields.patch"
+python3 "$generator/krmgen.py" "$here/vendor.yaml" "$root"
+python3 "$runtime/gen/examples.py" "$root"
 python3 "$here/rbac.py" "$root"

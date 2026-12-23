@@ -1,0 +1,16 @@
+--- a/krmgen.py
++++ b/krmgen.py
+@@ -764,6 +764,13 @@
+             if isinstance(v2, dict) and v2.get("readOnly"):
+                 continue
+             out["properties"][k] = structural(sp, v, depth + 1, seen)
++        if not out["properties"]:
++            # A reference whose id and type the spec marks read-only, though
++            # the write takes them. With no properties the API server would
++            # drop them, so any field is kept.
++            del out["properties"]
++            out["x-kubernetes-preserve-unknown-fields"] = True
++            return out
+         response_model = any(sp.ref(props.get(r) or {}).get("readOnly") for r in (s.get("required") or []))
+ 
+         def optional(r):

@@ -71,7 +71,7 @@ spec:
                         properties:
                           user:
                             type: object
-                            properties: {}
+                            x-kubernetes-preserve-unknown-fields: true
                         required:
                         - user
                     restrictions:
@@ -113,16 +113,16 @@ spec:
                 type: string
               final_schedule:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               overrides_subschedule:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               next_oncall_for_user:
                 type: object
                 properties:
                   user:
                     type: object
-                    properties: {}
+                    x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

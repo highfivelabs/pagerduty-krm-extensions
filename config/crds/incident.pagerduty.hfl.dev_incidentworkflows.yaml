@@ -54,7 +54,7 @@ spec:
                 type: string
               team:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               is_enabled:
                 type: boolean
               steps:

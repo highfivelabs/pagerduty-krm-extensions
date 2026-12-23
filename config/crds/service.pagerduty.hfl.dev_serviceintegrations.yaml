@@ -68,10 +68,10 @@ spec:
                 type: string
               service:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               vendor:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               integration_email:
                 type: string
               email_incident_creation:

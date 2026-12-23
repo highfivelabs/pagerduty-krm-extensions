@@ -61,7 +61,7 @@ spec:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               runbook_base_uri:
                 type: string
               runbook_api_key:

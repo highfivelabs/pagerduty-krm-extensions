@@ -75,7 +75,7 @@ spec:
                       type: array
                       items:
                         type: object
-                        properties: {}
+                        x-kubernetes-preserve-unknown-fields: true
                     escalation_rule_assignment_strategy:
                       type: string
                       enum:
@@ -88,7 +88,7 @@ spec:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

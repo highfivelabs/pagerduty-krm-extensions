@@ -1,0 +1,107 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "body": "{\"cache_variable_data\":\"example-cache-variable-data\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"example-cache-variable-data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"example-cache-variable-data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"example-cache-variable-data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "body": "{\"cache_variable_data\":\"changed-cache_variable_data\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"changed-cache_variable_data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"changed-cache_variable_data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "body": "{\"cache_variable_data\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"hfl-live-drift\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"hfl-live-drift\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "body": "{\"cache_variable_data\":\"changed-cache_variable_data\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"changed-cache_variable_data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"cache_variable_data\":\"changed-cache_variable_data\",\"updated_at\":\"2000-01-01T00:00:00Z\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/event_orchestrations/example-id/cache_variables/example-cache-variable-id/data",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

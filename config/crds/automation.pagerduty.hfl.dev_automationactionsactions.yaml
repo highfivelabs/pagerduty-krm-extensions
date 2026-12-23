@@ -69,12 +69,12 @@ spec:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               teams:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               only_invocable_on_unresolved_incidents:
                 type: boolean
               allow_invocation_manually:
