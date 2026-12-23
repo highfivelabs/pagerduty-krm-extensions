@@ -242,6 +242,11 @@ overrides:
     /integration-jira-cloud/accounts_mappings/{id}/rules/{rule_id}: [config.service, config.jira.project]
   # A ServiceNow extension's password is not read back (the Terraform
   # provider keeps it from its own state).
+  requiredWriteOnly:
+    /session_configurations: [idle_session_ttl]
+    /enrichment/integrations/servicenow/credentials/{credentials_id}: [password]
+    /v3/schedules/{id}/overrides/{override_id}: [start_time]
+    /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}: [effective_since]
   writeOnly:
     # The write takes up to 15552000 seconds and the read's own limit is
     # 86400. If PagerDuty answered a capped value, comparing it would write

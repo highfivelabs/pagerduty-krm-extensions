@@ -134,6 +134,8 @@ spec:
               message: spec.overriding_member is required (or set it from spec.fieldRefs.overriding_member or spec.secretRefs.overriding_member)
             - rule: has(self.scheduleID) || (has(self.fieldRefs) && 'scheduleID' in self.fieldRefs)
               message: spec.scheduleID is required (or set it from spec.fieldRefs.scheduleID)
+            - rule: has(self.start_time) || (has(self.fieldRefs) && 'start_time' in self.fieldRefs) || (has(self.secretRefs) && 'start_time' in self.secretRefs)
+              message: spec.start_time is required (or set it from spec.fieldRefs.start_time or spec.secretRefs.start_time)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true

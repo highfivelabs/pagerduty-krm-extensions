@@ -1,0 +1,15 @@
+--- a/krmgen.py
++++ b/krmgen.py
+@@ -2171,7 +2171,11 @@
+                 "description": f"Apply a change by re-creating this {kind} in place ({' '.join(f'{q}={v}' for q, v in desc['replace']['query'].items())}): "
+                                "the API cannot update it. Off by default: a change is then reported as drift and nothing is sent. "
+                                f"A change to {', '.join(desc['replace'].get('identity') or ['its name'])} is never applied this way."}
+-        required = sorted({p["field"] for p in params if "." not in p["field"]} | set(desc.get("queryFields") or ()) | {x for x in (st.get("required") or []) if x not in wo})
++        # Not compared, but the API refuses a write without it.
++        needed = set((ov.get("requiredWriteOnly") or {}).get(item) or ())
++        if needed - set(st.get("required") or ()):
++            sys.exit(f"overrides.requiredWriteOnly: {item}: the API does not require {', '.join(sorted(needed - set(st.get('required') or ())))}")
++        required = sorted({p["field"] for p in params if "." not in p["field"]} | set(desc.get("queryFields") or ()) | {x for x in (st.get("required") or []) if x not in wo or x in needed})
+         spec_schema = {"type": "object", "properties": schema_props}
+         # A required field may instead come from another object (fieldRefs)
+         # or, if the body takes it, a Secret (secretRefs): a CEL rule each,

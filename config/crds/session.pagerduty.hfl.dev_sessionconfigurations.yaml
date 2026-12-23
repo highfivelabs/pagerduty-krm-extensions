@@ -98,6 +98,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.absolute_session_ttl) || (has(self.fieldRefs) && 'absolute_session_ttl' in self.fieldRefs) || (has(self.secretRefs) && 'absolute_session_ttl' in self.secretRefs)
               message: spec.absolute_session_ttl is required (or set it from spec.fieldRefs.absolute_session_ttl or spec.secretRefs.absolute_session_ttl)
+            - rule: has(self.idle_session_ttl) || (has(self.fieldRefs) && 'idle_session_ttl' in self.fieldRefs) || (has(self.secretRefs) && 'idle_session_ttl' in self.secretRefs)
+              message: spec.idle_session_ttl is required (or set it from spec.fieldRefs.idle_session_ttl or spec.secretRefs.idle_session_ttl)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type)
           status:

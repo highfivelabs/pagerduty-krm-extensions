@@ -153,6 +153,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.assignment_strategy) || (has(self.fieldRefs) && 'assignment_strategy' in self.fieldRefs) || (has(self.secretRefs) && 'assignment_strategy' in self.secretRefs)
               message: spec.assignment_strategy is required (or set it from spec.fieldRefs.assignment_strategy or spec.secretRefs.assignment_strategy)
+            - rule: has(self.effective_since) || (has(self.fieldRefs) && 'effective_since' in self.fieldRefs) || (has(self.secretRefs) && 'effective_since' in self.secretRefs)
+              message: spec.effective_since is required (or set it from spec.fieldRefs.effective_since or spec.secretRefs.effective_since)
             - rule: has(self.end_time) || (has(self.fieldRefs) && 'end_time' in self.fieldRefs) || (has(self.secretRefs) && 'end_time' in self.secretRefs)
               message: spec.end_time is required (or set it from spec.fieldRefs.end_time or spec.secretRefs.end_time)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)

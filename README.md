@@ -238,7 +238,6 @@ above). What to know before using them:
   included, ends the existing sessions of its `type` (`mobile` or `web`).
   `idle_session_ttl` is sent when the spec changes and not compared for drift,
   because PagerDuty documents a lower limit for reading it than for writing it.
-  Set both times: PagerDuty requires them.
   Keep one object per type. Deleting the object deletes that type's
   configuration.
 - **`StatusPagePost` publishes.** Creating it posts to the status page, and
@@ -253,6 +252,8 @@ above). What to know before using them:
   PagerDuty limits changes by time: a past event cannot be changed, an active
   one takes only `effective_until`, and a past `effective_since` is moved to
   now, as is an override's past `start_time` (neither is compared for drift).
+  Before you change a started override's `end_time`, set `start_time` to the
+  time PagerDuty shows, or it may refuse the change.
   A `Schedulev2CustomShift` that has started is ended rather than removed, and one that has ended stays. A
   `Schedulev2Override` names one of `rotation_id` or `custom_shift_id`, set
   at creation.
