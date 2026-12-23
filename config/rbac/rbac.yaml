@@ -15,166 +15,125 @@ kind: ClusterRole
 metadata:
   name: pagerduty-krm-extensions-manager
 rules:
-- apiGroups: &id001
-  - addon.pagerduty.hfl.dev
-  - alert.pagerduty.hfl.dev
-  - automation.pagerduty.hfl.dev
-  - business.pagerduty.hfl.dev
-  - escalation.pagerduty.hfl.dev
-  - event.pagerduty.hfl.dev
-  - extension.pagerduty.hfl.dev
-  - incident.pagerduty.hfl.dev
-  - maintenance.pagerduty.hfl.dev
-  - ruleset.pagerduty.hfl.dev
-  - schedule.pagerduty.hfl.dev
-  - schedulev2.pagerduty.hfl.dev
-  - service.pagerduty.hfl.dev
-  - tag.pagerduty.hfl.dev
-  - team.pagerduty.hfl.dev
-  - user.pagerduty.hfl.dev
-  - webhook.pagerduty.hfl.dev
-  resources:
-  - addons
-  - alertgroupingsettings
-  - automationactionsactions
-  - automationactionsactionserviceassociations
-  - automationactionsactionteamassociations
-  - automationactionsrunners
-  - automationactionsrunnerteamassociations
-  - businessservices
-  - escalationpolicies
-  - eventorchestrationglobalcachevariables
-  - eventorchestrationglobals
-  - eventorchestrationintegrations
-  - eventorchestrationrouters
-  - eventorchestrations
-  - eventorchestrationservicecachevariables
-  - eventorchestrationservices
-  - eventorchestrationunrouteds
-  - extensions
-  - incidentcustomfieldoptions
-  - incidentcustomfields
-  - incidenttypecustomfields
-  - incidentworkflows
-  - incidentworkflowtriggers
-  - maintenancewindows
-  - rulesetrules
-  - rulesets
-  - schedules
-  - schedulev2s
-  - servicecustomfields
-  - servicecustomfieldvalues
-  - serviceeventrules
-  - services
-  - tags
-  - teams
-  - usercontactmethods
-  - userhandoffnotificationrules
-  - usernotificationrules
-  - users
-  - webhooksubscriptions
-  verbs:
-  - get
-  - list
-  - watch
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - addons/status
-  - alertgroupingsettings/status
-  - automationactionsactions/status
-  - automationactionsactionserviceassociations/status
-  - automationactionsactionteamassociations/status
-  - automationactionsrunners/status
-  - automationactionsrunnerteamassociations/status
-  - businessservices/status
-  - escalationpolicies/status
-  - eventorchestrationglobalcachevariables/status
-  - eventorchestrationglobals/status
-  - eventorchestrationintegrations/status
-  - eventorchestrationrouters/status
-  - eventorchestrations/status
-  - eventorchestrationservicecachevariables/status
-  - eventorchestrationservices/status
-  - eventorchestrationunrouteds/status
-  - extensions/status
-  - incidentcustomfieldoptions/status
-  - incidentcustomfields/status
-  - incidenttypecustomfields/status
-  - incidentworkflows/status
-  - incidentworkflowtriggers/status
-  - maintenancewindows/status
-  - rulesetrules/status
-  - rulesets/status
-  - schedules/status
-  - schedulev2s/status
-  - servicecustomfields/status
-  - servicecustomfieldvalues/status
-  - serviceeventrules/status
-  - services/status
-  - tags/status
-  - teams/status
-  - usercontactmethods/status
-  - userhandoffnotificationrules/status
-  - usernotificationrules/status
-  - users/status
-  - webhooksubscriptions/status
-  verbs:
-  - get
-  - update
-  - patch
-- apiGroups: *id001
-  resources:
-  - addons/finalizers
-  - alertgroupingsettings/finalizers
-  - automationactionsactions/finalizers
-  - automationactionsactionserviceassociations/finalizers
-  - automationactionsactionteamassociations/finalizers
-  - automationactionsrunners/finalizers
-  - automationactionsrunnerteamassociations/finalizers
-  - businessservices/finalizers
-  - escalationpolicies/finalizers
-  - eventorchestrationglobalcachevariables/finalizers
-  - eventorchestrationglobals/finalizers
-  - eventorchestrationintegrations/finalizers
-  - eventorchestrationrouters/finalizers
-  - eventorchestrations/finalizers
-  - eventorchestrationservicecachevariables/finalizers
-  - eventorchestrationservices/finalizers
-  - eventorchestrationunrouteds/finalizers
-  - extensions/finalizers
-  - incidentcustomfieldoptions/finalizers
-  - incidentcustomfields/finalizers
-  - incidenttypecustomfields/finalizers
-  - incidentworkflows/finalizers
-  - incidentworkflowtriggers/finalizers
-  - maintenancewindows/finalizers
-  - rulesetrules/finalizers
-  - rulesets/finalizers
-  - schedules/finalizers
-  - schedulev2s/finalizers
-  - servicecustomfields/finalizers
-  - servicecustomfieldvalues/finalizers
-  - serviceeventrules/finalizers
-  - services/finalizers
-  - tags/finalizers
-  - teams/finalizers
-  - usercontactmethods/finalizers
-  - userhandoffnotificationrules/finalizers
-  - usernotificationrules/finalizers
-  - users/finalizers
-  - webhooksubscriptions/finalizers
-  verbs:
-  - update
-- apiGroups:
-  - core.pagerduty.hfl.dev
-  resources:
-  - connections
-  verbs:
-  - get
-  - list
-  - watch
+# BEGIN generated CRD rules (hack/gen/rbac.py)
+- apiGroups: [core.pagerduty.hfl.dev]
+  resources: [connections]
+  verbs: [get]
+- apiGroups: [addon.pagerduty.hfl.dev]
+  resources: [addons]
+  verbs: [get, list, watch, update]
+- apiGroups: [addon.pagerduty.hfl.dev]
+  resources: [addons/status]
+  verbs: [update]
+- apiGroups: [alert.pagerduty.hfl.dev]
+  resources: [alertgroupingsettings]
+  verbs: [get, list, watch, update]
+- apiGroups: [alert.pagerduty.hfl.dev]
+  resources: [alertgroupingsettings/status]
+  verbs: [update]
+- apiGroups: [automation.pagerduty.hfl.dev]
+  resources: [automationactionsactions, automationactionsactionserviceassociations, automationactionsactionteamassociations, automationactionsrunners, automationactionsrunnerteamassociations]
+  verbs: [get, list, watch, update]
+- apiGroups: [automation.pagerduty.hfl.dev]
+  resources: [automationactionsactions/status, automationactionsactionserviceassociations/status, automationactionsactionteamassociations/status, automationactionsrunners/status, automationactionsrunnerteamassociations/status]
+  verbs: [update]
+- apiGroups: [business.pagerduty.hfl.dev]
+  resources: [businessservices, businessservicesubscribers]
+  verbs: [get, list, watch, update]
+- apiGroups: [business.pagerduty.hfl.dev]
+  resources: [businessservices/status, businessservicesubscribers/status]
+  verbs: [update]
+- apiGroups: [enablement.pagerduty.hfl.dev]
+  resources: [enablements]
+  verbs: [get, list, watch, update]
+- apiGroups: [enablement.pagerduty.hfl.dev]
+  resources: [enablements/status]
+  verbs: [update]
+- apiGroups: [escalation.pagerduty.hfl.dev]
+  resources: [escalationpolicies]
+  verbs: [get, list, watch, update]
+- apiGroups: [escalation.pagerduty.hfl.dev]
+  resources: [escalationpolicies/status]
+  verbs: [update]
+- apiGroups: [event.pagerduty.hfl.dev]
+  resources: [eventorchestrationglobalcachevariables, eventorchestrationglobals, eventorchestrationintegrations, eventorchestrationrouters, eventorchestrations, eventorchestrationservicecachevariables, eventorchestrationservices, eventorchestrationunrouteds]
+  verbs: [get, list, watch, update]
+- apiGroups: [event.pagerduty.hfl.dev]
+  resources: [eventorchestrationglobalcachevariables/status, eventorchestrationglobals/status, eventorchestrationintegrations/status, eventorchestrationrouters/status, eventorchestrations/status, eventorchestrationservicecachevariables/status, eventorchestrationservices/status, eventorchestrationunrouteds/status]
+  verbs: [update]
+- apiGroups: [extension.pagerduty.hfl.dev]
+  resources: [extensions]
+  verbs: [get, list, watch, update]
+- apiGroups: [extension.pagerduty.hfl.dev]
+  resources: [extensions/status]
+  verbs: [update]
+- apiGroups: [incident.pagerduty.hfl.dev]
+  resources: [incidentcustomfieldoptions, incidentcustomfields, incidenttypecustomfields, incidenttypes, incidentworkflows, incidentworkflowtriggers]
+  verbs: [get, list, watch, update]
+- apiGroups: [incident.pagerduty.hfl.dev]
+  resources: [incidentcustomfieldoptions/status, incidentcustomfields/status, incidenttypecustomfields/status, incidenttypes/status, incidentworkflows/status, incidentworkflowtriggers/status]
+  verbs: [update]
+- apiGroups: [jira.pagerduty.hfl.dev]
+  resources: [jiracloudaccountmappingrules]
+  verbs: [get, list, watch, update]
+- apiGroups: [jira.pagerduty.hfl.dev]
+  resources: [jiracloudaccountmappingrules/status]
+  verbs: [update]
+- apiGroups: [maintenance.pagerduty.hfl.dev]
+  resources: [maintenancewindows]
+  verbs: [get, list, watch, update]
+- apiGroups: [maintenance.pagerduty.hfl.dev]
+  resources: [maintenancewindows/status]
+  verbs: [update]
+- apiGroups: [schedule.pagerduty.hfl.dev]
+  resources: [schedules]
+  verbs: [get, list, watch, update]
+- apiGroups: [schedule.pagerduty.hfl.dev]
+  resources: [schedules/status]
+  verbs: [update]
+- apiGroups: [schedulev2.pagerduty.hfl.dev]
+  resources: [schedulev2s]
+  verbs: [get, list, watch, update]
+- apiGroups: [schedulev2.pagerduty.hfl.dev]
+  resources: [schedulev2s/status]
+  verbs: [update]
+- apiGroups: [service.pagerduty.hfl.dev]
+  resources: [businessservicedependencies, servicecustomfields, servicecustomfieldvalues, serviceintegrations, services, technicalservicedependencies]
+  verbs: [get, list, watch, update]
+- apiGroups: [service.pagerduty.hfl.dev]
+  resources: [businessservicedependencies/status, servicecustomfields/status, servicecustomfieldvalues/status, serviceintegrations/status, services/status, technicalservicedependencies/status]
+  verbs: [update]
+- apiGroups: [slack.pagerduty.hfl.dev]
+  resources: [slackconnections]
+  verbs: [get, list, watch, update]
+- apiGroups: [slack.pagerduty.hfl.dev]
+  resources: [slackconnections/status]
+  verbs: [update]
+- apiGroups: [tag.pagerduty.hfl.dev]
+  resources: [tagassignments, tags]
+  verbs: [get, list, watch, update]
+- apiGroups: [tag.pagerduty.hfl.dev]
+  resources: [tagassignments/status, tags/status]
+  verbs: [update]
+- apiGroups: [team.pagerduty.hfl.dev]
+  resources: [teammemberships, teams]
+  verbs: [get, list, watch, update]
+- apiGroups: [team.pagerduty.hfl.dev]
+  resources: [teammemberships/status, teams/status]
+  verbs: [update]
+- apiGroups: [user.pagerduty.hfl.dev]
+  resources: [usercontactmethods, userhandoffnotificationrules, usernotificationrules, users]
+  verbs: [get, list, watch, update]
+- apiGroups: [user.pagerduty.hfl.dev]
+  resources: [usercontactmethods/status, userhandoffnotificationrules/status, usernotificationrules/status, users/status]
+  verbs: [update]
+- apiGroups: [webhook.pagerduty.hfl.dev]
+  resources: [webhooksubscriptions]
+  verbs: [get, list, watch, update]
+- apiGroups: [webhook.pagerduty.hfl.dev]
+  resources: [webhooksubscriptions/status]
+  verbs: [update]
+# END generated CRD rules
 - apiGroups:
   - ''
   resources:
