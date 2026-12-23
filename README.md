@@ -278,8 +278,8 @@ above). What to know before using them:
   `WorkflowIntegrationConnection`'s `secrets`, so each is sent when the spec
   changes and not compared for drift. Set them from a Secret, for example
   `secretRefs: {password: {name, key}}` or `{"secrets.token": {name, key}}`.
-  Where the CRD requires the field in the spec, put a placeholder there: the
-  Secret's value replaces it.
+  A connection needs `secrets`, though the CRD does not refuse an object
+  without them.
 - **Fields fixed at creation.** A change is reported as drift; delete and make
   the object again: an `EventEnrichmentSchema`'s `fields` and
   `integration_type` (its name and description can change), every field of an

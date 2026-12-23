@@ -103,6 +103,8 @@ spec:
             x-kubernetes-validations:
             - rule: has(self.client_id) || (has(self.fieldRefs) && 'client_id' in self.fieldRefs) || (has(self.secretRefs) && 'client_id' in self.secretRefs)
               message: spec.client_id is required (or set it from spec.fieldRefs.client_id or spec.secretRefs.client_id)
+            - rule: has(self.client_secret) || (has(self.fieldRefs) && 'client_secret' in self.fieldRefs) || (has(self.secretRefs) && 'client_secret' in self.secretRefs)
+              message: spec.client_secret is required (or set it from spec.fieldRefs.client_secret or spec.secretRefs.client_secret)
             - rule: has(self.grant_type) || (has(self.fieldRefs) && 'grant_type' in self.fieldRefs) || (has(self.secretRefs) && 'grant_type' in self.secretRefs)
               message: spec.grant_type is required (or set it from spec.fieldRefs.grant_type or spec.secretRefs.grant_type)
             - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)

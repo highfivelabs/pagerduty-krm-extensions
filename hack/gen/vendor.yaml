@@ -243,6 +243,10 @@ overrides:
   # A ServiceNow extension's password is not read back (the Terraform
   # provider keeps it from its own state).
   requiredWriteOnly:
+    # A connection's secrets are left out: a rule for the whole object would
+    # refuse secretRefs that fill one key of it (secrets.token).
+    /status_pages/{id}/posts/{post_id}: [updates]
+    /webhook_subscriptions/oauth_clients/{id}: [client_secret]
     /session_configurations: [idle_session_ttl]
     /enrichment/integrations/servicenow/credentials/{credentials_id}: [password]
     /v3/schedules/{id}/overrides/{override_id}: [start_time]

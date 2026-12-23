@@ -199,6 +199,8 @@ spec:
               message: spec.title is required (or set it from spec.fieldRefs.title or spec.secretRefs.title)
             - rule: has(self.type) || (has(self.fieldRefs) && 'type' in self.fieldRefs) || (has(self.secretRefs) && 'type' in self.secretRefs)
               message: spec.type is required (or set it from spec.fieldRefs.type or spec.secretRefs.type)
+            - rule: has(self.updates) || (has(self.fieldRefs) && 'updates' in self.fieldRefs) || (has(self.secretRefs) && 'updates' in self.secretRefs)
+              message: spec.updates is required (or set it from spec.fieldRefs.updates or spec.secretRefs.updates)
             - rule: "!has(self.status_page) || has(self.status_page.id) || (has(self.fieldRefs) && 'status_page.id' in self.fieldRefs)"
               message: spec.status_page.id is required (or set it from spec.fieldRefs.status_page.id)
           status:
