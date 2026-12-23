@@ -1737,6 +1737,7 @@ kinds:
   create:
     method: POST
     path: /enrichment/schemas
+    bareBody: true
   read:
     method: GET
     path: /enrichment/schemas/{schema_id}
@@ -1750,11 +1751,10 @@ kinds:
     param: schema_id
     from: id
   createOnly:
-  - description
   - fields
   - integration_type
-  - name
   envelope: schema
+  bodyEnvelope: schema
   terraform: []
   sample:
     name: example-name

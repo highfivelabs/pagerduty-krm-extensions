@@ -1,6 +1,6 @@
 --- a/krmgen.py
 +++ b/krmgen.py
-@@ -1270,6 +1270,20 @@
+@@ -1270,6 +1270,22 @@
      res += adopt_resources(specs, ov.get("adopt") or {}, set(gaps), tuple(ov.get("postUpdates") or ()))
      res += state_resources(specs, ov.get("states") or {}, set(gaps), res)
      res += element_resources(specs, ov.get("elements") or {}, set(gaps), tuple(ov.get("postUpdates") or ()), cfg.get("postUpdates", False))
@@ -18,10 +18,12 @@
 +        if len(resources) != 1:
 +            sys.exit(f"overrides.apiKinds: expected one OpenAPI resource at {item}")
 +        res.append(dict(resources[0], tf=[], apiKind=kind))
++    desc_fields = ov.get("descriptorFields") or {}
++    desc_fields_used = set()
      states = ov.get("states") or {}
      states_used = set()
      create_body_used = set()
-@@ -1362,20 +1376,25 @@
+@@ -1362,20 +1378,25 @@
      updates_used = set()
      writable_ov = ov.get("writable") or {}
      writable_used = set()
@@ -54,7 +56,24 @@
              if r.get("adopt") or r.get("element"):
                  sys.exit(f"overrides.{'adopt' if r.get('adopt') else 'elements'}: {r['tf'][0]}: kind {kind} in {group} is another's")
              continue
-@@ -2005,6 +2024,10 @@
+@@ -1994,6 +2015,16 @@
+                 if not set(calls) <= {"create", "update"} or any(c not in desc for c in calls):
+                     sys.exit(f"overrides.multipart: {item}: calls must be the kind's create or update")
+                 desc["multipart"]["calls"] = calls
++        # overrides.descriptorFields: descriptor keys set as written, after
++        # everything computed; a mapping adds to a call the kind has.
++        for key, value in (desc_fields.get(item) or {}).items():
++            if isinstance(value, dict):
++                if key not in desc:
++                    sys.exit(f"overrides.descriptorFields: {item} has no {key} call")
++                desc[key].update(copy.deepcopy(value))
++            else:
++                desc[key] = copy.deepcopy(value)
++            desc_fields_used.add(item)
+         desc["terraform"] = r["tf"]
+         sample = {}
+         for p in params:
+@@ -2005,6 +2036,10 @@
          for req in (body.get("required") or []):
              if req in bprops and req not in sample:
                  sample[req] = sample_value(sp, req, bprops[req])
@@ -65,8 +84,18 @@
          for f, v in ((r.get("adopt") or {}).get("sample") or {}).items():
              # An adopted object's sample: what it already holds (Okta's
              # default authorization server is named default).
-@@ -2990,9 +3013,11 @@
-
+@@ -2163,6 +2198,9 @@
+     unused = sorted(set(delete_ok) - delete_ok_used)
+     if unused:
+         sys.exit(f"overrides.deleteOK: no generated kind deletes {', '.join(unused)}")
++    unused = sorted(set(desc_fields) - desc_fields_used)
++    if unused:
++        sys.exit(f"overrides.descriptorFields: no generated kind at {', '.join(unused)}")
+     unused = sorted(set(extra_fields) - extra_fields_used)
+     if unused:
+         sys.exit(f"overrides.extraFields: no generated kind matched {', '.join(unused)}")
+@@ -2990,9 +3028,11 @@
+ 
  def crd(group, kind, plural_, item, r, spec_schema, desc):
      tfs = ", ".join(r["tf"])
 +    terraform_annotation = {"hfl.dev/terraform": tfs} if tfs else {}
@@ -78,7 +107,7 @@
          "spec": {"group": group, "scope": "Namespaced",
                   "names": {"kind": kind, "listKind": kind + "List", "plural": plural_, "singular": kind.lower(), "categories": ["hfl", group.split(".")[1]]},
                   "versions": [{"name": "v1alpha1", "served": True, "storage": True, "subresources": {"status": {}},
-@@ -3002,7 +3027,7 @@
+@@ -3002,7 +3042,7 @@
                                     {"name": "Age", "type": "date", "jsonPath": ".metadata.creationTimestamp"}],
                                 "schema": {"openAPIV3Schema": {
                                     "type": "object",
@@ -87,7 +116,7 @@
                                     "properties": {
                                         "apiVersion": {"type": "string"}, "kind": {"type": "string"}, "metadata": {"type": "object"},
                                         "spec": spec_schema,
-@@ -3149,8 +3174,11 @@
+@@ -3149,8 +3189,11 @@
      is_fo = lambda k: f"{k['kind']}.{k['group']}" in fo or f"{k['kind']}." in fo
      nfo = sum(1 for k in kinds if is_fo(k))
      tf_cov = sorted({t for k in kinds for t in k["terraform"]})
@@ -100,7 +129,7 @@
               "Readiness `fake`: proven against the fake API built from these descriptors only; not yet run against the real API."
               + (f" Readiness `live` ({nlive}): passed create, update, drift repair and delete against the real API too (`hack/live/records.json`)."
                  if (nlive := sum(k["readiness"] == "live" for k in kinds)) else "")
-@@ -3166,7 +3194,8 @@
+@@ -3166,7 +3209,8 @@
              api = f"`{k['read']['path']}`" + (f" GraphQL `{k['read']['graphql']['operation']}`" if k["read"].get("graphql") else "")
          if k.get("sql"):
              api = "`SQL: " + " ".join(w for w in (k["sql"].get("create") or sql_set_words(k["sql"])).split()[:4] if re.fullmatch(r"[A-Z][A-Z0-9_]*", w)) + "`"

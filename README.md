@@ -227,6 +227,7 @@ above). What to know before using them:
   included, ends the existing sessions of its `type` (`mobile` or `web`).
   `idle_session_ttl` is sent when the spec changes and not compared for drift,
   because PagerDuty documents a lower limit for reading it than for writing it.
+  Set both times: PagerDuty requires them.
   Keep one object per type. Deleting the object deletes that type's
   configuration.
 - **Settings.** `EventEnrichmentDefault` (which enrichment is the account's
@@ -242,15 +243,18 @@ above). What to know before using them:
 - **Event enrichment** APIs are in PagerDuty's Early Access and can change.
   An account has at most one `EventEnrichmentServicenowCredential` and one
   `EventEnrichmentServicenowIntegration`. Deleting the integration also
-  removes the schemas made from its tables and stops the sync.
+  removes the schemas made from its tables and stops the sync. Its tables are
+  made with their sync off: enable each one in PagerDuty before it holds data.
 - **Credentials.** PagerDuty never reads back a
   `EventEnrichmentServicenowCredential`'s `password`, so it is sent when the
   spec changes and not compared for drift. Set it from a Secret with
   `secretRefs: {password: {name, key}}`; the CRD accepts that in place of
   the field.
 - **Fields fixed at creation.** A change is reported as drift; delete and make
-  the object again: every field of an `EventEnrichmentSchema` and of an
-  `EventEnrichmentServicenowIntegration`.
+  the object again: an `EventEnrichmentSchema`'s `fields` and
+  `integration_type` (its name and description can change), and every field of
+  an `EventEnrichmentServicenowIntegration`. A schema made again has a new ID
+  and none of its records.
 
 ## Not covered
 

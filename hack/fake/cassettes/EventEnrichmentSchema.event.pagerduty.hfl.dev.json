@@ -33,6 +33,58 @@
       "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"example-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
     },
     {
+      "method": "GET",
+      "path": "/enrichment/schemas/270000036",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"example-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/schemas/270000036",
+      "body": "{\"schema\":{\"name\":\"changed-name\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"changed-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/schemas/270000036",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"changed-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/schemas/270000036",
+      "body": "{\"schema\":{\"name\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"hfl-live-drift\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/schemas/270000036",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"hfl-live-drift\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/schemas/270000036",
+      "body": "{\"schema\":{\"name\":\"changed-name\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"changed-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/schemas/270000036",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"schema\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"deleted_at\":\"2000-01-01T00:00:00Z\",\"fields\":[{\"name\":\"hostname\",\"type\":\"query\"},{\"name\":\"owner\",\"type\":\"enriched\"}],\"id\":270000036,\"name\":\"changed-name\",\"type\":\"enrichment_schema\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
       "method": "DELETE",
       "path": "/enrichment/schemas/270000036",
       "status": 204

@@ -203,6 +203,9 @@ overrides:
     /enrichment/event_enrichments/default: {response: default, request: default}
     # The read answers a list, of one item when ?type= names it.
     /session_configurations: {response: session_configurations, request: session_configuration}
+    # The create's body is bare and the update's is {"schema": ...}
+    # (descriptorFields makes the create bare).
+    /enrichment/schemas/{schema_id}: {request: schema}
   # (Inside allOf because "required" beside a field's schema marks the field
   # itself required, not its properties.)
   extraFields:
@@ -215,6 +218,10 @@ overrides:
           properties:
             id: {type: string}
             type: {type: string, enum: [event_enrichment_reference]}
+  # Per-call descriptor keys no other option sets (api-kinds.patch).
+  descriptorFields:
+    /enrichment/schemas/{schema_id}:
+      create: {bareBody: true}
   # A session configuration is one per type (mobile or web), named by ?type=
   # on every call, so an object never touches the other type's.
   queryFields:
