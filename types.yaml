@@ -2024,6 +2024,8 @@ kinds:
   id:
     param: override_id
     from: id
+  writeOnly:
+  - start_time
   createOnly:
   - custom_shift_id
   - rotation_id

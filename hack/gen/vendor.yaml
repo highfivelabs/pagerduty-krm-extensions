@@ -234,9 +234,9 @@ overrides:
   # parent type is set at create (and is not read back: the read names a
   # parent reference instead).
   createOnly:
+    /incidents/types/{type_id_or_name}: [parent_type]
     # The update's body has no updates.
     /status_pages/{id}/posts/{post_id}: [updates]
-    /incidents/types/{type_id_or_name}: [parent_type]
     # A Jira Cloud account mapping rule's service and Jira project: the
     # update's body (RuleUpdateRequest) has neither.
     /integration-jira-cloud/accounts_mappings/{id}/rules/{rule_id}: [config.service, config.jira.project]
@@ -252,6 +252,7 @@ overrides:
     # The read names a post's updates by reference.
     /status_pages/{id}/posts/{post_id}: [updates]
     # PagerDuty moves a past value to now.
+    /v3/schedules/{id}/overrides/{override_id}: [start_time]
     /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}: [effective_since]
     /extensions/{id}: [config.snow_password]
     # Never answered (the spec marks it writeOnly).
@@ -262,6 +263,7 @@ overrides:
   # {id} is the tagged entity's; the body's id is the tag's.
   paramFields:
     /{entity_type}/{id}/tags: {id: entityID}
+    # The status page a post or a subscription is on is named in the body too.
     /status_pages/{id}/posts/{post_id}: {id: status_page.id}
     /status_pages/{id}/subscriptions/{subscription_id}: {id: status_page.id}
   # The create's array is the body's add (remove is the undo's).
@@ -320,7 +322,6 @@ overrides:
         request:
           custom_shift: {type: custom_shift, start_time: "{start_time}", end_time: "{end_time}", assignments: "{assignments}"}
       createOnly: []
-  # The status page a post or a subscription is on is named in the body too.
   # A session configuration is one per type (mobile or web), named by ?type=
   # on every call, so an object never touches the other type's.
   queryFields:

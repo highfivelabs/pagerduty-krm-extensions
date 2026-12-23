@@ -252,8 +252,8 @@ above). What to know before using them:
   rotation removes its events, including any made outside Kubernetes.
   PagerDuty limits changes by time: a past event cannot be changed, an active
   one takes only `effective_until`, and a past `effective_since` is moved to
-  now (it is not compared for drift). A `Schedulev2CustomShift` that has
-  started is ended rather than removed, and one that has ended stays. A
+  now, as is an override's past `start_time` (neither is compared for drift).
+  A `Schedulev2CustomShift` that has started is ended rather than removed, and one that has ended stays. A
   `Schedulev2Override` names one of `rotation_id` or `custom_shift_id`, set
   at creation.
 - **Settings.** `EventEnrichmentDefault` (which enrichment is the account's
