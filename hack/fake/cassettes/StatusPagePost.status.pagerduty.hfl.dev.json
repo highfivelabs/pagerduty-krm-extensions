@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/status_pages/PSTATUSPAGE/posts",
+      "body": "{\"post\":{\"ends_at\":\"2030-01-10T03:00:00Z\",\"post_type\":\"maintenance\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\",\"updates\":[{\"impacted_services\":[],\"message\":\"Planned database maintenance.\",\"notify_subscribers\":false,\"severity\":{\"id\":\"PSEVERITY\",\"type\":\"status_page_severity\"},\"status\":{\"id\":\"PSTATUS\",\"type\":\"status_page_status\"},\"type\":\"status_page_post_update\",\"update_frequency_ms\":null}]}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"2030-01-10T03:00:00Z\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"2030-01-10T03:00:00Z\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"2030-01-10T03:00:00Z\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "body": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"post_type\":\"maintenance\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "body": "{\"post\":{\"ends_at\":\"hfl-live-drift\",\"status_page\":{\"id\":\"PSTATUSPAGE\"}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"hfl-live-drift\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"hfl-live-drift\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "body": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"post_type\":\"maintenance\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"post\":{\"ends_at\":\"changed-ends_at\",\"id\":270000045,\"linked_resource\":{\"id\":\"example-id\"},\"post_type\":\"maintenance\",\"postmortem\":{\"id\":\"example-id\"},\"self\":\"example-self\",\"starts_at\":\"2030-01-10T02:00:00Z\",\"status_page\":{\"id\":\"PSTATUSPAGE\",\"type\":\"status_page\"},\"title\":\"Database maintenance\",\"type\":\"status_page_post\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/status_pages/PSTATUSPAGE/posts/270000045",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

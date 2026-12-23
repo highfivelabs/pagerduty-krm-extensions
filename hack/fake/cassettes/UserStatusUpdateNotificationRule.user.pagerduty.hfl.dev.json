@@ -1,0 +1,48 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/users/example-id/status_update_notification_rules",
+      "body": "{\"status_update_notification_rule\":{\"contact_method\":{\"id\":\"PCONTACT\",\"type\":\"email_contact_method_reference\"}}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"status_update_notification_rule\":{\"contact_method\":{\"id\":\"PCONTACT\",\"type\":\"email_contact_method_reference\"},\"id\":270000048}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/users/example-id/status_update_notification_rules",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"status_update_notification_rules\":[{\"contact_method\":{\"id\":\"PCONTACT\",\"type\":\"email_contact_method_reference\"},\"id\":270000048}]}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/users/example-id/status_update_notification_rules/270000048",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/users/example-id/status_update_notification_rules",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"status_update_notification_rules\":[]}\n"
+    }
+  ]
+}

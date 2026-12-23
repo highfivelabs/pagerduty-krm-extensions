@@ -43,8 +43,13 @@ resources:
 - jira.pagerduty.hfl.dev_jiracloudaccountmappingrules.yaml
 - maintenance.pagerduty.hfl.dev_maintenancewindows.yaml
 - schedule.pagerduty.hfl.dev_schedules.yaml
+- schedulev2.pagerduty.hfl.dev_schedulev2customshifts.yaml
+- schedulev2.pagerduty.hfl.dev_schedulev2overrides.yaml
+- schedulev2.pagerduty.hfl.dev_schedulev2rotationevents.yaml
+- schedulev2.pagerduty.hfl.dev_schedulev2rotations.yaml
 - schedulev2.pagerduty.hfl.dev_schedulev2s.yaml
 - service.pagerduty.hfl.dev_businessservicedependencies.yaml
+- service.pagerduty.hfl.dev_servicecustomfieldoptions.yaml
 - service.pagerduty.hfl.dev_servicecustomfields.yaml
 - service.pagerduty.hfl.dev_servicecustomfieldvalues.yaml
 - service.pagerduty.hfl.dev_serviceintegrations.yaml
@@ -52,6 +57,9 @@ resources:
 - service.pagerduty.hfl.dev_technicalservicedependencies.yaml
 - session.pagerduty.hfl.dev_sessionconfigurations.yaml
 - slack.pagerduty.hfl.dev_slackconnections.yaml
+- status.pagerduty.hfl.dev_statuspageposts.yaml
+- status.pagerduty.hfl.dev_statuspagesubscriptions.yaml
+- status.pagerduty.hfl.dev_statusupdatetemplates.yaml
 - tag.pagerduty.hfl.dev_tagassignments.yaml
 - tag.pagerduty.hfl.dev_tags.yaml
 - team.pagerduty.hfl.dev_teammemberships.yaml
@@ -60,4 +68,7 @@ resources:
 - user.pagerduty.hfl.dev_userhandoffnotificationrules.yaml
 - user.pagerduty.hfl.dev_usernotificationrules.yaml
 - user.pagerduty.hfl.dev_users.yaml
+- user.pagerduty.hfl.dev_userstatusupdatenotificationrules.yaml
+- webhook.pagerduty.hfl.dev_webhookoauthclients.yaml
 - webhook.pagerduty.hfl.dev_webhooksubscriptions.yaml
+- workflow.pagerduty.hfl.dev_workflowintegrationconnections.yaml

@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v3/schedules/example-id/overrides",
+      "body": "{\"overrides\":[{\"end_time\":\"2030-01-10T10:00:00Z\",\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"start_time\":\"2030-01-10T02:00:00Z\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"overrides\":[{\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "body": "{\"override\":{\"end_time\":\"changed-end_time\",\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"override_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "body": "{\"override\":{\"end_time\":\"hfl-live-drift\",\"type\":\"override_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"hfl-live-drift\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"hfl-live-drift\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "body": "{\"override\":{\"end_time\":\"changed-end_time\",\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"override_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"override\":{\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000041,\"overridden_member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"overriding_member\":{\"type\":\"user_member\",\"user_id\":\"POTHER\"},\"rotation_id\":\"PROTATION\",\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/overrides/270000041",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

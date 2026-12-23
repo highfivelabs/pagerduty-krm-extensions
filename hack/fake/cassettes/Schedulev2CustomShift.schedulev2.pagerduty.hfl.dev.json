@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/v3/schedules/example-id/custom_shifts",
+      "body": "{\"custom_shifts\":[{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"2030-01-10T10:00:00Z\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}]}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"custom_shifts\":[{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"2030-01-10T10:00:00Z\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "body": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "body": "{\"custom_shift\":{\"end_time\":\"hfl-live-drift\",\"type\":\"custom_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"hfl-live-drift\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"hfl-live-drift\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "body": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"custom_shift\":{\"assignments\":[{\"member\":{\"type\":\"user_member\",\"user_id\":\"PUSER\"},\"type\":\"shift_assignment\"}],\"end_time\":\"changed-end_time\",\"html_url\":\"https://example.com/\",\"id\":270000040,\"self\":\"https://example.com/\",\"start_time\":\"2030-01-10T02:00:00Z\",\"type\":\"custom_shift\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/v3/schedules/example-id/custom_shifts/270000040",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

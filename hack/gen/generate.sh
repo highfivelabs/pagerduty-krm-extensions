@@ -8,8 +8,9 @@ here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 "$here/fetch-specs.sh"
 runtime=${RUNTIME:-$root/../krm-rest-runtime}
 # Apply the API-only extension to a copy of the pinned generator, the patch
-# cloudflare-krm-extensions uses too, with one line changed here: apiSamples may
-# also set a queryFields field (SessionConfiguration's type).
+# cloudflare-krm-extensions uses too, with two additions here: apiSamples may
+# also set a queryFields field, and overrides.descriptorFields sets per-call
+# descriptor keys (an API whose create and update wrap the body differently).
 # Temporary: HFL-1640 moves it into krm-rest-runtime and deletes the patch.
 generator=$(mktemp -d)
 trap 'rm -rf "$generator"' EXIT
