@@ -52,30 +52,24 @@ spec:
                 type: string
                 description: Fills {id} in /integration-jira-cloud/accounts_mappings/{id}/rules/{rule_id}.
               config:
-                description: Configuration for bidirectional synchronization between Jira issues and PagerDuty incidents.
                 type: object
                 properties:
                   jira:
-                    description: Synchronization settings.
                     type: object
                     properties:
                       autocreate_jql:
-                        description: JQL query to automatically create PagerDuty incidents when matching Jira issues are created. Leave empty to disable this feature.
                         nullable: true
                         type: string
                       create_issue_on_incident_trigger:
-                        description: When enabled, automatically creates a Jira issue whenever a PagerDuty incident is triggered.
                         type: boolean
                         default: false
                       custom_fields:
-                        description: Defines how Jira fields are populated when a Jira Issue is created from a PagerDuty Incident.
                         nullable: true
                         type: array
                         items:
                           type: object
                           properties:
                             source_incident_field:
-                              description: The PagerDuty incident field from which the value will be extracted (only applicable if `type` is `attribute`).
                               nullable: true
                               type: string
                               enum:
@@ -95,13 +89,10 @@ spec:
                               - incident_urgency
                               - incident_priority
                             target_issue_field:
-                              description: The unique identifier key of the Jira field that will be set.
                               type: string
                             target_issue_field_name:
-                              description: The human-readable name of the Jira field.
                               type: string
                             type:
-                              description: The type of the value that will be set.
                               type: string
                               enum:
                               - attribute
@@ -109,17 +100,14 @@ spec:
                               - jira_value
                             value:
                               x-kubernetes-preserve-unknown-fields: true
-                              description: The value to be set for the Jira field (only applicable if `type` is `const` or `jira_value`).
                           required:
                           - target_issue_field
                           - target_issue_field_name
                           - type
                       issue_type:
-                        description: Specifies the Jira issue type to be created or synchronized with PagerDuty incidents.
                         type: object
                         properties:
                           id:
-                            description: Unique identifier for the Jira issue type.
                             type: string
                           name:
                             type: string
@@ -127,23 +115,19 @@ spec:
                         - id
                         - name
                       priorities:
-                        description: Maps PagerDuty incident priorities to Jira issue priorities for synchronization.
                         nullable: true
                         type: array
                         items:
                           type: object
                           properties:
                             jira_id:
-                              description: The ID of the Jira priority.
                               type: string
                             pagerduty_id:
-                              description: Unique identifier.
                               type: string
                           required:
                           - jira_id
                           - pagerduty_id
                       project:
-                        description: Defines the Jira project where issues will be created or synchronized.
                         type: object
                         properties:
                           id:
@@ -157,16 +141,13 @@ spec:
                         - key
                         - name
                       status_mapping:
-                        description: Maps PagerDuty incident statuses to corresponding Jira issue statuses for synchronization.
                         type: object
                         properties:
                           acknowledged:
-                            description: Optional Jira status that maps to the PagerDuty `acknowledged` status.
                             nullable: true
                             type: object
                             properties:
                               id:
-                                description: Unique identifier for the Jira status.
                                 type: string
                               name:
                                 type: string
@@ -174,12 +155,10 @@ spec:
                             - id
                             - name
                           resolved:
-                            description: Optional Jira status that maps to the PagerDuty `resolved` status.
                             nullable: true
                             type: object
                             properties:
                               id:
-                                description: Unique identifier for the Jira status.
                                 type: string
                               name:
                                 type: string
@@ -187,11 +166,9 @@ spec:
                             - id
                             - name
                           triggered:
-                            description: Jira status that maps to the PagerDuty `triggered` status.
                             type: object
                             properties:
                               id:
-                                description: Unique identifier for the Jira status.
                                 type: string
                               name:
                                 type: string
@@ -201,12 +178,10 @@ spec:
                         required:
                         - triggered
                       sync_notes_user:
-                        description: PagerDuty user for syncing notes and comments between Jira issues and PagerDuty incidents. If not provided, note synchronization is disabled.
                         nullable: true
                         type: object
                         properties:
                           id:
-                            description: Unique identifier.
                             type: string
                           type:
                             type: string
@@ -224,11 +199,9 @@ spec:
                     - status_mapping
                     - sync_notes_user
                   service:
-                    description: The PagerDuty service associated with this rule.
                     type: object
                     properties:
                       id:
-                        description: Unique identifier.
                         type: string
                       type:
                         type: string
@@ -241,11 +214,9 @@ spec:
                 - jira
                 - service
               enabled:
-                description: Whether the rule is enabled.
                 nullable: true
                 type: boolean
               name:
-                description: The name of the rule.
                 type: string
               connectionRef:
                 type: object

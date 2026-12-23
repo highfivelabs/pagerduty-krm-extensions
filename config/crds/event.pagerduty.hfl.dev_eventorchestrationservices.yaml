@@ -52,14 +52,11 @@ spec:
                 type: string
                 description: Fills {service_id} in /event_orchestrations/services/{service_id}.
               sets:
-                description: Must contain at least a "start" set, but can contain any number of additional sets that are routed to by other rules to form a directional graph of rules.
                 type: array
                 items:
-                  description: A set of rules
                   type: object
                   properties:
                     id:
-                      description: The ID of this set of rules. Rules in other sets can route events into this set using the "route_to" properties.
                       type: string
                     rules:
                       type: array
@@ -67,10 +64,8 @@ spec:
                         type: object
                         properties:
                           label:
-                            description: A description of this rule's purpose.
                             type: string
                           conditions:
-                            description: Each of these conditions is evaluated to check if an event matches this rule. The rule is considered a match if **any** of these conditions match.
                             type: array
                             items:
                               type: object
@@ -78,37 +73,27 @@ spec:
                                 expression:
                                   x-kubernetes-preserve-unknown-fields: true
                           actions:
-                            description: When an event matches this rule, these are the actions that will be taken to change the resulting alert and incident.
                             type: object
                             x-kubernetes-preserve-unknown-fields: true
                           disabled:
-                            description: Indicates whether the rule is disabled and would therefore not be evaluated.
                             type: boolean
               catch_all:
-                description: When none of the Rules in a set match an event, we apply the catch_all actions to the event.
                 type: object
                 properties:
                   actions:
-                    description: These are the actions that will be taken to change the resulting alert and incident.
                     type: object
                     properties:
                       suppress:
-                        description: If true, the resulting alert is suppressed. Suppressed alerts will not trigger an incident.
                         type: boolean
                       suspend:
-                        description: The number of seconds to suspend the resulting alert before triggering. This effectively pauses incident notifications. If a resolve event arrives before the alert triggers then PagerDuty won't create an incident for this the resulting alert.
                         type: integer
                       priority:
-                        description: The ID of the priority you want to set on resulting incident. You can find the list of priority IDs for your account by calling the priorities endpoint.
                         type: string
                       escalation_policy:
-                        description: The ID of the Escalation Policy you want to assign incidents to. Event rules with this action will override the Escalation Policy already set on a Service's settings, with what is configured by this action.
                         type: string
                       annotate:
-                        description: Add this text as a note on the resulting incident. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the note. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.
                         type: string
                       severity:
-                        description: Set the severity of the resulting alert.
                         type: string
                         enum:
                         - info
@@ -116,60 +101,46 @@ spec:
                         - warning
                         - critical
                       event_action:
-                        description: Set whether the resulting alert status is trigger or resolve.
                         type: string
                         enum:
                         - trigger
                         - resolve
                       variables:
-                        description: Populate variables from event payloads and use those variables in other event actions.
                         type: array
                         items:
                           type: object
                           properties:
                             name:
-                              description: The name of the variable
                               type: string
                             path:
-                              description: Path to a field in an event, in dot-notation.
                               type: string
                             type:
-                              description: The type of operation to populate the variable. Currently only Regex-based variable extraction is supported.
                               type: string
                               enum:
                               - regex
                             value:
-                              description: A RE2 regular expression. If it contains one or more capture groups, their values will be extracted and appended together. If it contains no capture groups, the whole match is used.
                               type: string
                       extractions:
-                        description: Dynamically extract values to set and modify new and existing PD-CEF fields.
                         type: array
                         items:
                           type: object
                           properties:
                             target:
-                              description: The PD-CEF field that will be set with the value from the template.
                               type: string
                             template:
-                              description: A value that will be used to populate the target PD-CEF field. You can include variables extracted from the payload by using string interpolation.
                               type: string
                             regex:
-                              description: A RE2 regular expression. If it contains one or more capture groups, their values will be extracted and appended together. If it contains no capture groups, the whole match is used.
                               type: string
                             source:
-                              description: The path to the event field where the regex will be applied to extract a value.
                               type: string
                       pagerduty_automation_actions:
-                        description: Configure an Automation Action to be run for certain alert states.
                         type: array
                         items:
                           type: object
                           properties:
                             action_id:
-                              description: Automation Action ID
                               type: string
                             trigger_types:
-                              description: The Automation Action will be triggered whenever an alert reaches the specified state
                               type: array
                               items:
                                 type: string
@@ -178,22 +149,17 @@ spec:
                                 - alert_suppressed
                                 - alert_suspended
                       automation_actions:
-                        description: Create a Webhoook associated with the resulting incident.
                         type: array
                         items:
                           type: object
                           properties:
                             name:
-                              description: The name of the Webhook.
                               type: string
                             url:
-                              description: The API endpoint where PagerDuty's servers will send the webhook request.
                               type: string
                             auto_send:
-                              description: When true, PagerDuty's servers will automatically send this webhook request as soon as the resulting incident or alert is created. When false, your incident responder will be able to manually trigger the Webhook via the PagerDuty website & mobile app.
                               type: boolean
                             headers:
-                              description: Specify custom key/value pairs that'll be sent with the webhook request as request headers.
                               type: array
                               items:
                                 type: object
@@ -203,12 +169,6 @@ spec:
                                   value:
                                     x-kubernetes-preserve-unknown-fields: true
                             trigger_types:
-                              description: 'The Webhook will be associated (or automatically triggered, if `auto_send` is `true`) with the incident, whenever an alert reaches the specified state
-
-
-                                Note: `auto_send` must be `true` for trigger types of `alert_suppressed` and `alert_suspended`
-
-                                '
                               type: array
                               items:
                                 type: string
@@ -217,7 +177,6 @@ spec:
                                 - alert_suppressed
                                 - alert_suspended
                             parameters:
-                              description: Specify custom key/value pairs that'll be included in the webhook request's JSON payload.
                               type: array
                               items:
                                 type: object
@@ -227,20 +186,16 @@ spec:
                                   value:
                                     x-kubernetes-preserve-unknown-fields: true
                       incident_type:
-                        description: The ID of the Incident Type to set on the incident created from the event. You can find the list of IDs by calling the List Incident Types endpoint. Omit it or set it to `null` to leave the Incident Type unset (the key is omitted from responses when unset). If multiple rules set an Incident Type, the last matching rule wins. This action is only available to accounts with access to Incident Types i
                         nullable: true
                         type: string
                       incident_custom_field_updates:
-                        description: Configure custom field updates for the incident.
                         type: array
                         items:
                           type: object
                           properties:
                             id:
-                              description: Unique identifier for the custom field resource. You can find the list of IDs by calling the List Custom Fields endpoint.
                               type: string
                             value:
-                              description: A value that will be used to populate the specified Incident Custom Field. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the custom field value. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.
                               type: string
               connectionRef:
                 type: object

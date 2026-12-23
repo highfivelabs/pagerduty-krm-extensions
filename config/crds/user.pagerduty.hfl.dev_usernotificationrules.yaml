@@ -52,19 +52,16 @@ spec:
                 type: string
                 description: Fills {id} in /users/{id}/notification_rules/{notification_rule_id}.
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - assignment_notification_rule
                 default: assignment_notification_rule
               start_delay_in_minutes:
-                description: The delay before firing the rule, in minutes.
                 type: integer
               contact_method:
                 type: object
                 properties: {}
               urgency:
-                description: Which incident urgency this rule is used for. Account must have the `urgencies` ability to have a low urgency notification rule.
                 type: string
                 enum:
                 - high

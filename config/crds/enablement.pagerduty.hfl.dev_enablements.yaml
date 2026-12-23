@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {feature_name} in /services/{id}/enablements/{feature_name}.
               enabled:
-                description: A boolean value indicating whether the specified product addon is enabled or disabled.
                 type: boolean
               connectionRef:
                 type: object

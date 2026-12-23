@@ -76,33 +76,25 @@ spec:
                   type: object
                   properties: {}
               only_invocable_on_unresolved_incidents:
-                description: If true, the action can only be invoked against an unresolved incident.
                 type: boolean
               allow_invocation_manually:
-                description: If true, the action can only be invoked manually by a user.
                 type: boolean
               allow_invocation_from_event_orchestration:
-                description: If true, the action can only be invoked automatically by an Event Orchestration.
                 type: boolean
               map_to_all_services:
-                description: If true, the action will be associated with every service.
                 type: boolean
               action_data_reference:
                 type: object
                 properties:
                   script:
-                    description: Body of the script to be executed on the Runner. To execute it, the Runner will write the content of the property into a temp file, make the file executable and execute it. It is assumed that the Runner has a properly configured environment to run the script as an executable file. This behaviour can be altered by providing the `invocation_command` property. The maxLength value is specified in byte
                     type: string
                   invocation_command:
-                    description: The command to executed a script with. With the body of the script written into a temp file, the Runner will execute the `<invocation_command> <temp_file>` command. The maxLength value is specified in bytes.
                     type: string
                   process_automation_job_id:
                     type: string
                   process_automation_job_arguments:
-                    description: Arguments to pass to the Process Automation job. The maxLength value is specified in bytes.
                     type: string
                   process_automation_node_filter:
-                    description: "Node filter for the Process Automation job. The maxLength value is specified in bytes. Filter syntax: https://docs.rundeck.com/docs/manual/11-node-filters.html#node-filter-syntax"
                     type: string
               connectionRef:
                 type: object

@@ -49,22 +49,17 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - escalation_policy
                 default: escalation_policy
               name:
-                description: The name of the escalation policy.
                 type: string
               description:
-                description: Escalation policy description.
                 type: string
               num_loops:
-                description: The number of times the escalation policy will repeat after reaching the end of its escalation.
                 type: integer
               on_call_handoff_notifications:
-                description: Determines how on call handoff notifications will be sent for users on the escalation policy. Defaults to "if_has_services".
                 type: string
                 enum:
                 - if_has_services
@@ -75,16 +70,13 @@ spec:
                   type: object
                   properties:
                     escalation_delay_in_minutes:
-                      description: The number of minutes before an unacknowledged incident escalates away from this rule.
                       type: integer
                     targets:
-                      description: The targets an incident should be assigned to upon reaching this rule.
                       type: array
                       items:
                         type: object
                         properties: {}
                     escalation_rule_assignment_strategy:
-                      description: The strategy used to assign the escalation rule to an incident.
                       type: string
                       enum:
                       - round_robin
@@ -93,7 +85,6 @@ spec:
                   - escalation_delay_in_minutes
                   - targets
               teams:
-                description: Team associated with the policy. Account must have the `teams` ability to use this parameter. Only one team may be associated with the policy.
                 type: array
                 items:
                   type: object
