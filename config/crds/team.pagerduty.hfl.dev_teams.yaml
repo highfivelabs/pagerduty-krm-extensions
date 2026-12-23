@@ -49,19 +49,15 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - team
                 default: team
               name:
-                description: The name of the team.
                 type: string
               description:
-                description: The description of the team.
                 type: string
               default_role:
-                description: The team is private if the value is "none", or public if it is "manager" (the default permissions for a non-member of the team are either "none", or their base role up until "manager").
                 type: string
                 enum:
                 - manager

@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {user_id} in /teams/{id}/users/{user_id}.
               role:
-                description: The role of the user on the team.
                 type: string
                 enum:
                 - observer

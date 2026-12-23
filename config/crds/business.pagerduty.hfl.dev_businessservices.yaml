@@ -49,20 +49,15 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the Business Service.
                 type: string
               description:
-                description: The description of the Business Service.
                 type: string
               point_of_contact:
-                description: The owner of the Business Service.
                 type: string
               team:
-                description: Reference to the team that owns the Business Service.
                 type: object
                 properties:
                   id:
-                    description: The Team ID
                     type: string
               connectionRef:
                 type: object

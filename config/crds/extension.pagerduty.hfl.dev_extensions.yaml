@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               name:
-                description: The name of the extension.
                 type: string
               endpoint_url:
-                description: The url of the extension.
                 type: string
               extension_objects:
-                description: The objects for which the extension applies
                 type: array
                 items:
                   type: object
@@ -64,7 +61,6 @@ spec:
                 type: object
                 properties: {}
               config:
-                description: The object that contains extension configuration values depending on the extension schema specification.
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
               connectionRef:

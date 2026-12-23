@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               data_type:
-                description: The kind of data the custom field is allowed to contain.
                 type: string
                 enum:
                 - boolean
@@ -59,32 +58,25 @@ spec:
                 - datetime
                 - url
               description:
-                description: A description of the data this field contains.
                 nullable: true
                 type: string
               display_name:
-                description: The human-readable name of the field. This must be unique across an account.
                 type: string
               enabled:
-                description: Whether the field is enabled.
                 type: boolean
               field_options:
                 type: array
                 items:
-                  description: An option for a custom field. Can only be applied to fields with a `field_type` of `single_value_fixed` or `multi_value_fixed`.
                   type: object
                   properties:
                     data:
-                      description: The data content of the field option.
                       type: object
                       properties:
                         data_type:
-                          description: The kind of data represented by this option. Must match the Field's `data_type`.
                           type: string
                           enum:
                           - string
                         value:
-                          description: The value of the field option. Must be unique within the field.
                           type: string
                       required:
                       - data_type
@@ -92,7 +84,6 @@ spec:
                   required:
                   - data
               field_type:
-                description: The type of data this field contains. In combination with the `data_type` field.
                 type: string
                 enum:
                 - single_value
@@ -100,7 +91,6 @@ spec:
                 - multi_value
                 - multi_value_fixed
               name:
-                description: The name of the field. May include ASCII characters, specifically lowercase letters, digits, and underescores. The `name` for a Field must be unique and cannot be changed once created.
                 type: string
               connectionRef:
                 type: object

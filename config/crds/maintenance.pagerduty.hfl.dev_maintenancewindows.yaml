@@ -49,19 +49,15 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - maintenance_window
                 default: maintenance_window
               start_time:
-                description: This maintenance window's start time. This is when the services will stop creating incidents. If this date is in the past, it will be updated to be the current time.
                 type: string
               end_time:
-                description: This maintenance window's end time. This is when the services will start creating incidents again. This date must be in the future and after the `start_time`.
                 type: string
               description:
-                description: A description for this maintenance window.
                 type: string
               created_by:
                 type: object

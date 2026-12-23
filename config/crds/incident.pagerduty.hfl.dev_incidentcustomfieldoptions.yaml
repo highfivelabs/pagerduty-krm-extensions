@@ -58,10 +58,8 @@ spec:
                 type: object
                 properties:
                   data_type:
-                    description: The data type of the Field Option for the Custom Field.
                     type: string
                   value:
-                    description: The value of the Field Option for the Custom Field.
                     type: string
                 required:
                 - data_type

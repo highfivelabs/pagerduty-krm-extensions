@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               data_type:
-                description: The kind of data the custom field is allowed to contain.
                 type: string
                 enum:
                 - boolean
@@ -65,14 +64,11 @@ spec:
                   value:
                     x-kubernetes-preserve-unknown-fields: true
               description:
-                description: A description of the data this field contains.
                 nullable: true
                 type: string
               display_name:
-                description: The human-readable name of the field. This must be unique across an account.
                 type: string
               field_options:
-                description: The fixed list of value options that may be stored in this field.
                 nullable: true
                 type: array
                 items:
@@ -82,7 +78,6 @@ spec:
                       type: object
                       properties:
                         data_type:
-                          description: The kind of data represented by this option. Must match the Field's `data_type`.
                           type: string
                           enum:
                           - string
@@ -94,7 +89,6 @@ spec:
                   required:
                   - data
               field_type:
-                description: The type of data this field contains. In combination with the `data_type` field.
                 type: string
                 enum:
                 - single_value
@@ -102,7 +96,6 @@ spec:
                 - multi_value
                 - multi_value_fixed
               name:
-                description: The name of the field. May include ASCII characters, specifically lowercase letters, digits, and underescores. The `name` for a Field must be unique and cannot be changed once created.
                 type: string
               connectionRef:
                 type: object

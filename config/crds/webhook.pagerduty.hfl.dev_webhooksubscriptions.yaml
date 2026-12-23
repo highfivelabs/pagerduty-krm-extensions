@@ -49,48 +49,38 @@ spec:
             type: object
             properties:
               type:
-                description: The type indicating the schema of the object.
                 type: string
                 enum:
                 - webhook_subscription
                 default: webhook_subscription
               active:
-                description: Determines whether this subscription will produce webhook events.
                 type: boolean
               delivery_method:
                 type: object
                 properties:
                   temporarily_disabled:
-                    description: Whether or not this webhook subscription is temporarily disabled. Becomes `true` if the delivery method URL is repeatedly rejected by the server.
                     type: boolean
                   type:
-                    description: Indicates the type of the delivery method.
                     type: string
                     enum:
                     - http_delivery_method
                     default: http_delivery_method
                   url:
-                    description: The destination URL for webhook delivery.
                     type: string
                   custom_headers:
-                    description: Optional headers to be set on this webhook subscription when sent. The header values are redacted in GET requests, but are not redacted on the webhook when delivered to the webhook's endpoint.
                     type: array
                     items:
                       type: object
                       properties:
                         name:
-                          description: The header name
                           type: string
                         value:
-                          description: The header value
                           type: string
                 required:
                 - url
               description:
-                description: A short description of the webhook subscription.
                 type: string
               events:
-                description: The set of outbound event types the webhook will receive.
                 type: array
                 items:
                   type: string
@@ -98,10 +88,8 @@ spec:
                 type: object
                 properties:
                   id:
-                    description: The id of the object being used as the filter.  This field is required for all filter types except account_reference.
                     type: string
                   type:
-                    description: The type of object being used as the filter.
                     type: string
                     enum:
                     - account_reference

@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               name:
-                description: Name of the Orchestration.
                 type: string
               description:
-                description: A description of this Orchestration's purpose.
                 type: string
               team:
-                description: Reference to the team that owns the Orchestration. If none is specified, only admins have access.
                 type: object
                 properties:
                   id:

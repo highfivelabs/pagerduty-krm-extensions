@@ -49,16 +49,13 @@ spec:
             type: object
             properties:
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - full_page_addon
                 - incident_show_addon
               name:
-                description: The name of the Add-on.
                 type: string
               src:
-                description: The source URL to display in a frame in the PagerDuty UI. HTTPS is required.
                 type: string
               connectionRef:
                 type: object

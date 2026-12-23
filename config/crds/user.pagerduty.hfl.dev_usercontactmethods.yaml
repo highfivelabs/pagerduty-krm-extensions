@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {id} in /users/{id}/contact_methods/{contact_method_id}.
               type:
-                description: A string that determines the schema of the object. This must be the standard name for the entity, suffixed by `_reference` if the object is a reference.
                 type: string
                 enum:
                 - email_contact_method
@@ -61,13 +60,10 @@ spec:
                 - sms_contact_method
                 - whatsapp_contact_method
               label:
-                description: The label (e.g., "Work", "Mobile", etc.).
                 type: string
               address:
-                description: "The \"address\" to deliver to: email, phone number, etc., depending on the type."
                 type: string
               country_code:
-                description: The 1-to-3 digit country calling code.
                 type: integer
               sounds:
                 type: array
@@ -75,19 +71,15 @@ spec:
                   type: object
                   properties:
                     type:
-                      description: The type of sound.
                       type: string
                       enum:
                       - alert_high_urgency
                       - alert_low_urgency
                     file:
-                      description: The sound file name.
                       type: string
               created_at:
-                description: Time at which the contact method was created.
                 type: string
               send_short_email:
-                description: Send an abbreviated email message instead of the standard email output. Useful for email-to-SMS gateways and email based pagers.
                 type: boolean
               connectionRef:
                 type: object
