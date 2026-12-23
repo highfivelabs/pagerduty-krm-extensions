@@ -71,7 +71,7 @@ spec:
                 - disabled
               escalation_policy:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               response_play:
                 x-kubernetes-preserve-unknown-fields: true
               incident_urgency_rule:

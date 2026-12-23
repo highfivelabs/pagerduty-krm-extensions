@@ -79,7 +79,7 @@ spec:
                 type: string
               license:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

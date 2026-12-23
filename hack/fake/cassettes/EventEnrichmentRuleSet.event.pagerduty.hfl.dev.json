@@ -1,0 +1,58 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/example-id/rules",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"orchestration_path\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"parent\":{},\"self\":\"https://example.com/\",\"type\":\"event_enrichment\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{},\"version\":\"example-version\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/example-id/rules",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"orchestration_path\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"parent\":{},\"self\":\"https://example.com/\",\"type\":\"event_enrichment\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{},\"version\":\"example-version\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/example-id/rules",
+      "body": "{\"orchestration_path\":{\"sets\":[{\"id\":\"start\",\"rules\":[{\"actions\":{\"extractions\":[{\"regex\":\"host=(\\\\S+)\",\"source\":\"event.summary\",\"target\":\"event.custom_details.host\"}]},\"conditions\":[{\"expression\":\"event.summary matches part 'host'\"}],\"label\":\"extract-host\"}]}]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"orchestration_path\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"parent\":{},\"self\":\"https://example.com/\",\"sets\":[{\"id\":\"start\",\"rules\":[{\"actions\":{\"extractions\":[{\"regex\":\"host=(\\\\S+)\",\"source\":\"event.summary\",\"target\":\"event.custom_details.host\"}]},\"conditions\":[{\"expression\":\"event.summary matches part 'host'\"}],\"label\":\"extract-host\"}]}],\"type\":\"event_enrichment\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{},\"version\":\"example-version\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/example-id/rules",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"orchestration_path\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"parent\":{},\"self\":\"https://example.com/\",\"sets\":[{\"id\":\"start\",\"rules\":[{\"actions\":{\"extractions\":[{\"regex\":\"host=(\\\\S+)\",\"source\":\"event.summary\",\"target\":\"event.custom_details.host\"}]},\"conditions\":[{\"expression\":\"event.summary matches part 'host'\"}],\"label\":\"extract-host\"}]}],\"type\":\"event_enrichment\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{},\"version\":\"example-version\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/example-id/rules",
+      "body": "{\"orchestration_path\":{}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"orchestration_path\":{\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"parent\":{},\"self\":\"https://example.com/\",\"sets\":[{\"id\":\"start\",\"rules\":[{\"actions\":{\"extractions\":[{\"regex\":\"host=(\\\\S+)\",\"source\":\"event.summary\",\"target\":\"event.custom_details.host\"}]},\"conditions\":[{\"expression\":\"event.summary matches part 'host'\"}],\"label\":\"extract-host\"}]}],\"type\":\"event_enrichment\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{},\"version\":\"example-version\"}}\n"
+    }
+  ]
+}

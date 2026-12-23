@@ -61,12 +61,12 @@ spec:
                 type: string
               created_by:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               services:
                 type: array
                 items:
                   type: object
-                  properties: {}
+                  x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

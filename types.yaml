@@ -1611,6 +1611,372 @@ kinds:
       id: AGMEB7F7YJYELCPG4Y5YWMYGXE
       type: oauth_client_reference
   readiness: live
+- kind: BusinessServicePriorityThreshold
+  group: business.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: businessserviceprioritythresholds
+  shape: upsert
+  read:
+    method: GET
+    path: /business_services/priority_thresholds
+  update:
+    method: PUT
+    path: /business_services/priority_thresholds
+  delete:
+    method: DELETE
+    path: /business_services/priority_thresholds
+  envelope: global_threshold
+  bodyEnvelope: global_threshold
+  terraform: []
+  sample:
+    id: PPRIORITY
+    order: 1
+  readiness: fake
+- kind: EventEnrichment
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichments
+  shape: crud
+  create:
+    method: POST
+    path: /enrichment/event_enrichments
+  read:
+    method: GET
+    path: /enrichment/event_enrichments/{id}
+  update:
+    method: PUT
+    path: /enrichment/event_enrichments/{id}
+  delete:
+    method: DELETE
+    path: /enrichment/event_enrichments/{id}
+  id:
+    param: id
+    from: id
+  envelope: event_enrichment
+  bodyEnvelope: event_enrichment
+  terraform: []
+  sample:
+    name: example-name
+  serverFields:
+    associated_event_orchestrations: 1
+    associated_services: 1
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: {}
+    is_default: true
+    privileges: {}
+    self: https://example.com/
+    updated_at: '2000-01-01T00:00:00Z'
+    updated_by: {}
+  readiness: fake
+- kind: EventEnrichmentDefault
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichmentdefaults
+  shape: settings
+  read:
+    method: GET
+    path: /enrichment/event_enrichments/default
+  update:
+    method: PUT
+    path: /enrichment/event_enrichments/default
+  envelope: default
+  bodyEnvelope: default
+  terraform: []
+  sample:
+    id: 0f4a1c2e-1111-4222-8333-444455556666
+    type: event_enrichment_reference
+  serverFields:
+    self: https://example.com/
+    summary: example-summary
+  readiness: fake
+- kind: EventEnrichmentRuleSet
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichmentrulesets
+  shape: settings
+  read:
+    method: GET
+    path: /enrichment/event_enrichments/{id}/rules
+  update:
+    method: PUT
+    path: /enrichment/event_enrichments/{id}/rules
+  params:
+  - name: id
+    field: eventEnrichmentID
+  envelope: orchestration_path
+  bodyEnvelope: orchestration_path
+  terraform: []
+  sample:
+    eventEnrichmentID: example-id
+    sets:
+    - id: start
+      rules:
+      - label: extract-host
+        conditions:
+        - expression: event.summary matches part 'host'
+        actions:
+          extractions:
+          - target: event.custom_details.host
+            source: event.summary
+            regex: host=(\S+)
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    created_by: {}
+    parent: {}
+    self: https://example.com/
+    type: event_enrichment
+    updated_at: '2000-01-01T00:00:00Z'
+    updated_by: {}
+    version: example-version
+  readiness: fake
+- kind: EventEnrichmentSchema
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichmentschemas
+  shape: crud
+  create:
+    method: POST
+    path: /enrichment/schemas
+  read:
+    method: GET
+    path: /enrichment/schemas/{schema_id}
+  update:
+    method: PUT
+    path: /enrichment/schemas/{schema_id}
+  delete:
+    method: DELETE
+    path: /enrichment/schemas/{schema_id}
+  id:
+    param: schema_id
+    from: id
+  createOnly:
+  - description
+  - fields
+  - integration_type
+  - name
+  envelope: schema
+  terraform: []
+  sample:
+    name: example-name
+    fields:
+    - name: hostname
+      type: query
+    - name: owner
+      type: enriched
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    deleted_at: '2000-01-01T00:00:00Z'
+    type: enrichment_schema
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: EventEnrichmentServicenowCredential
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichmentservicenowcredentials
+  shape: crud
+  create:
+    method: POST
+    path: /enrichment/integrations/servicenow/credentials
+  read:
+    method: GET
+    path: /enrichment/integrations/servicenow/credentials/{credentials_id}
+  update:
+    method: PUT
+    path: /enrichment/integrations/servicenow/credentials/{credentials_id}
+  delete:
+    method: DELETE
+    path: /enrichment/integrations/servicenow/credentials/{credentials_id}
+  id:
+    param: credentials_id
+    from: id
+  writeOnly:
+  - password
+  envelope: credentials
+  bodyEnvelope: credentials
+  terraform: []
+  sample:
+    instance_endpoint: https://instance.example.com
+    user: enrichment-reader
+    password: example-password
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    deleted_at: '2000-01-01T00:00:00Z'
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: EventEnrichmentServicenowIntegration
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventenrichmentservicenowintegrations
+  shape: crud
+  create:
+    method: POST
+    path: /enrichment/integrations/servicenow
+  read:
+    method: GET
+    path: /enrichment/integrations/servicenow/{integration_id}
+  delete:
+    method: DELETE
+    path: /enrichment/integrations/servicenow/{integration_id}
+  id:
+    param: integration_id
+    from: id
+  envelope: integration
+  terraform: []
+  sample:
+    name: example-name
+    cmdb_tables:
+    - display_name: Servers
+      ci_table_name: cmdb_ci_server
+      field_mappings:
+      - servicenow_field: name
+        event_field: hostname
+        type: query
+      - servicenow_field: owned_by
+        event_field: owner
+  serverFields:
+    created_at: '2000-01-01T00:00:00Z'
+    credentials: {}
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: EventOrchestrationGlobalCacheVariableValue
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventorchestrationglobalcachevariablevalues
+  shape: upsert
+  read:
+    method: GET
+    path: /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data
+  update:
+    method: PUT
+    path: /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data
+  delete:
+    method: DELETE
+    path: /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data
+  params:
+  - name: id
+    field: eventOrchestrationID
+  - name: cache_variable_id
+    field: cacheVariableID
+  terraform: []
+  sample:
+    eventOrchestrationID: example-id
+    cacheVariableID: example-cache-variable-id
+    cache_variable_data: example-cache-variable-data
+  serverFields:
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: EventOrchestrationServiceActivation
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventorchestrationserviceactivations
+  shape: settings
+  read:
+    method: GET
+    path: /event_orchestrations/services/{service_id}/active
+  update:
+    method: PUT
+    path: /event_orchestrations/services/{service_id}/active
+  params:
+  - name: service_id
+    field: serviceID
+  terraform: []
+  sample:
+    serviceID: example-service-id
+    active: true
+  readiness: fake
+- kind: EventOrchestrationServiceCacheVariableValue
+  group: event.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: eventorchestrationservicecachevariablevalues
+  shape: upsert
+  read:
+    method: GET
+    path: /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data
+  update:
+    method: PUT
+    path: /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data
+  delete:
+    method: DELETE
+    path: /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data
+  params:
+  - name: service_id
+    field: serviceID
+  - name: cache_variable_id
+    field: cacheVariableID
+  terraform: []
+  sample:
+    serviceID: example-service-id
+    cacheVariableID: example-cache-variable-id
+    cache_variable_data: example-cache-variable-data
+  serverFields:
+    updated_at: '2000-01-01T00:00:00Z'
+  readiness: fake
+- kind: IpAllowList
+  group: ip.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: ipallowlists
+  shape: crud
+  create:
+    method: POST
+    path: /ip_allow_lists
+  read:
+    method: GET
+    path: /ip_allow_lists/{id}
+  update:
+    method: PUT
+    path: /ip_allow_lists/{id}
+  delete:
+    method: DELETE
+    path: /ip_allow_lists/{id}
+  id:
+    param: id
+    from: id
+  envelope: ip_allow_list
+  bodyEnvelope: ip_allow_list
+  terraform: []
+  sample:
+    state: disabled
+    cidr_entries:
+    - cidr: 203.0.113.0/24
+      description: office
+  serverFields:
+    type: ip_allow_list
+  readiness: fake
+- kind: SessionConfiguration
+  group: session.pagerduty.hfl.dev
+  version: v1alpha1
+  plural: sessionconfigurations
+  shape: upsert
+  read:
+    method: GET
+    path: /session_configurations
+    query:
+      type: "{type}"
+    envelope: session_configurations/0
+  update:
+    method: PUT
+    path: /session_configurations
+    query:
+      type: "{type}"
+  delete:
+    method: DELETE
+    path: /session_configurations
+    query:
+      type: "{type}"
+  writeOnly:
+  - idle_session_ttl
+  queryFields:
+  - type
+  envelope: session_configurations
+  bodyEnvelope: session_configuration
+  terraform: []
+  sample:
+    type: web
+    absolute_session_ttl: 3600
+    idle_session_ttl: 600
+  serverFields:
+    type: web
+  readiness: fake
 - kind: BusinessServiceDependency
   group: service.pagerduty.hfl.dev
   version: v1alpha1

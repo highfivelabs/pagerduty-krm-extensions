@@ -1,0 +1,48 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/enrichment/integrations/servicenow",
+      "body": "{\"cmdb_tables\":[{\"ci_table_name\":\"cmdb_ci_server\",\"display_name\":\"Servers\",\"field_mappings\":[{\"event_field\":\"hostname\",\"servicenow_field\":\"name\",\"type\":\"query\"},{\"event_field\":\"owner\",\"servicenow_field\":\"owned_by\"}]}],\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"cmdb_tables\":[{\"ci_table_name\":\"cmdb_ci_server\",\"display_name\":\"Servers\",\"field_mappings\":[{\"event_field\":\"hostname\",\"servicenow_field\":\"name\",\"type\":\"query\"},{\"event_field\":\"owner\",\"servicenow_field\":\"owned_by\"}]}],\"created_at\":\"2000-01-01T00:00:00Z\",\"credentials\":{},\"id\":270000038,\"name\":\"example-name\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/integrations/servicenow/270000038",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"integration\":{\"cmdb_tables\":[{\"ci_table_name\":\"cmdb_ci_server\",\"display_name\":\"Servers\",\"field_mappings\":[{\"event_field\":\"hostname\",\"servicenow_field\":\"name\",\"type\":\"query\"},{\"event_field\":\"owner\",\"servicenow_field\":\"owned_by\"}]}],\"created_at\":\"2000-01-01T00:00:00Z\",\"credentials\":{},\"id\":270000038,\"name\":\"example-name\",\"updated_at\":\"2000-01-01T00:00:00Z\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/enrichment/integrations/servicenow/270000038",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/integrations/servicenow/270000038",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

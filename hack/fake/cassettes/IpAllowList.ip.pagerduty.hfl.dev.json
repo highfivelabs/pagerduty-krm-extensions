@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/ip_allow_lists",
+      "body": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"state\":\"disabled\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"disabled\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"disabled\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"disabled\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ip_allow_lists/270000039",
+      "body": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"state\":\"changed-state\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"changed-state\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"changed-state\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ip_allow_lists/270000039",
+      "body": "{\"ip_allow_list\":{\"state\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"hfl-live-drift\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"hfl-live-drift\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/ip_allow_lists/270000039",
+      "body": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"state\":\"changed-state\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"changed-state\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"ip_allow_list\":{\"cidr_entries\":[{\"cidr\":\"203.0.113.0/24\",\"description\":\"office\"}],\"id\":270000039,\"state\":\"changed-state\",\"type\":\"ip_allow_list\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/ip_allow_lists/270000039",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/ip_allow_lists/270000039",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+scope,resource,tier,category,rationale
+api,/incidents/{id}/alerts,5,runtime-record,Alerts are raised by events as they happen; the call only resolves them or moves them to another incident.
+api,/incidents/{id}/alerts/{alert_id},5,runtime-record,One alert raised by an event; the call only resolves it or moves it to another incident.
+api,/incidents/{id}/custom_fields/values,5,runtime-record,Values recorded on one incident while it is worked.
+api,/rulesets/{id},5,retired-api,Rulesets are end-of-life and the API refuses new ones; event orchestrations replace them.
+api,/rulesets/{id}/rules/{rule_id},5,retired-api,Ruleset event rules are end-of-life with rulesets.
+api,/services/{id}/rules/{rule_id},5,retired-api,Service event rules are end-of-life; EventOrchestrationService replaces them.
+api,/status_pages/{id}/posts/{post_id}/post_updates/{post_update_id},5,runtime-record,A message written about an event as it happens; each one notifies subscribers.
+api,/status_pages/{id}/posts/{post_id}/postmortem,5,runtime-record,A write-up of an event after it happened that can notify subscribers.

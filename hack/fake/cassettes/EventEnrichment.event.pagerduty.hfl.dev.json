@@ -1,0 +1,100 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "vars": {
+    "assigned": "rehearsal-assigned",
+    "dependentBusiness": "rehearsal-dependentBusiness",
+    "ep": "rehearsal-ep",
+    "optfield": "rehearsal-optfield",
+    "orch": "rehearsal-orch",
+    "subscribed": "rehearsal-subscribed",
+    "subscriber": "rehearsal-subscriber",
+    "supporting": "rehearsal-supporting",
+    "svc": "rehearsal-svc",
+    "svcfield": "rehearsal-svcfield",
+    "tagged": "rehearsal-tagged",
+    "user": "rehearsal-user",
+    "wf": "rehearsal-wf"
+  },
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/enrichment/event_enrichments",
+      "body": "{\"event_enrichment\":{\"name\":\"example-name\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"example-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"example-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"example-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/270000035",
+      "body": "{\"event_enrichment\":{\"name\":\"changed-name\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"changed-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"changed-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/270000035",
+      "body": "{\"event_enrichment\":{\"name\":\"hfl-live-drift\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"hfl-live-drift\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"hfl-live-drift\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "PUT",
+      "path": "/enrichment/event_enrichments/270000035",
+      "body": "{\"event_enrichment\":{\"name\":\"changed-name\"}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"changed-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"event_enrichment\":{\"associated_event_orchestrations\":1,\"associated_services\":1,\"created_at\":\"2000-01-01T00:00:00Z\",\"created_by\":{},\"id\":270000035,\"is_default\":true,\"name\":\"changed-name\",\"privileges\":{},\"self\":\"https://example.com/\",\"updated_at\":\"2000-01-01T00:00:00Z\",\"updated_by\":{}}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/enrichment/event_enrichments/270000035",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -58,12 +58,19 @@ hardBlocks:
 # Fields a create takes and its update's body does not (custom fields' name,
 # data_type) are sent on create only: PagerDuty refuses them on update.
 createOnlyFromSpec: true
+describe:
+  EventEnrichmentDefault:
+    spec.id: The ID of the event enrichment to make the account's default. Set it together with type.
+    spec.type: Always event_enrichment_reference.
 overrides:
   # The spec documents a custom field's value as an object ({value: ...});
   # the API takes the bare value (a string, number, boolean or list), as
   # the live test sends it.
   anyValue:
     /services/{id}/custom_fields/values: ["custom_fields[].value"]
+    # External data is a string, a number or a boolean (a oneOf in the spec).
+    /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data: [cache_variable_data]
+    /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data: [cache_variable_data]
   map:
     pagerduty_tag_assignment: /{entity_type}/{id}/tags
     # A ServiceNow extension is an extension (POST /extensions) whose
@@ -82,6 +89,44 @@ overrides:
     pagerduty_incident_type: /incidents/types/{type_id_or_name}
   kindNames:
     /extensions/{id}: Extension
+  # API resources Terraform has no type for (api-kinds.patch).
+  # Sample values where the generated ones are empty or not valid.
+  apiSamples:
+    /session_configurations: {type: web}
+    /business_services/priority_thresholds: {id: PPRIORITY, order: 1}
+    /enrichment/event_enrichments/default: {id: 0f4a1c2e-1111-4222-8333-444455556666, type: event_enrichment_reference}
+    /enrichment/event_enrichments/{id}/rules:
+      sets:
+      - id: start
+        rules:
+        - label: extract-host
+          conditions: [{expression: "event.summary matches part 'host'"}]
+          actions: {extractions: [{target: event.custom_details.host, source: event.summary, regex: "host=(\\S+)"}]}
+    /enrichment/schemas/{schema_id}:
+      fields: [{name: hostname, type: query}, {name: owner, type: enriched}]
+    /enrichment/integrations/servicenow/{integration_id}:
+      cmdb_tables:
+      - display_name: Servers
+        ci_table_name: cmdb_ci_server
+        field_mappings: [{servicenow_field: name, event_field: hostname, type: query}, {servicenow_field: owned_by, event_field: owner}]
+    /enrichment/integrations/servicenow/credentials/{credentials_id}: {instance_endpoint: "https://instance.example.com", user: enrichment-reader}
+    /event_orchestrations/services/{service_id}/active: {active: true}
+    /ip_allow_lists/{id}:
+      state: disabled
+      cidr_entries: [{cidr: 203.0.113.0/24, description: office}]
+  apiKinds:
+    /business_services/priority_thresholds: BusinessServicePriorityThreshold
+    /enrichment/event_enrichments/{id}: EventEnrichment
+    /enrichment/event_enrichments/{id}/rules: EventEnrichmentRuleSet
+    /enrichment/event_enrichments/default: EventEnrichmentDefault
+    /enrichment/schemas/{schema_id}: EventEnrichmentSchema
+    /enrichment/integrations/servicenow/{integration_id}: EventEnrichmentServicenowIntegration
+    /enrichment/integrations/servicenow/credentials/{credentials_id}: EventEnrichmentServicenowCredential
+    /event_orchestrations/services/{service_id}/active: EventOrchestrationServiceActivation
+    /event_orchestrations/{id}/cache_variables/{cache_variable_id}/data: EventOrchestrationGlobalCacheVariableValue
+    /event_orchestrations/services/{service_id}/cache_variables/{cache_variable_id}/data: EventOrchestrationServiceCacheVariableValue
+    /ip_allow_lists/{id}: IpAllowList
+    /session_configurations: SessionConfiguration
   # Written and deleted but never read singly: read by finding the item in a
   # list on another path. A team member (PUT/DELETE /teams/{id}/users/{user_id})
   # is the entry of GET /teams/{id}/members whose user.id is the user, as the
@@ -138,7 +183,13 @@ overrides:
   # A ServiceNow extension's password is not read back (the Terraform
   # provider keeps it from its own state).
   writeOnly:
+    # The write takes up to 15552000 seconds and the read's own limit is
+    # 86400. If PagerDuty answered a capped value, comparing it would write
+    # again on every sync, and each write signs people out.
+    /session_configurations: [idle_session_ttl]
     /extensions/{id}: [config.snow_password]
+    # Never answered (the spec marks it writeOnly).
+    /enrichment/integrations/servicenow/credentials/{credentials_id}: [password]
     /{entity_type}/{id}/tags: [type]
   writable:
     /{entity_type}/{id}/tags: [id]
@@ -148,6 +199,28 @@ overrides:
   # The create's array is the body's add (remove is the undo's).
   envelope:
     /{entity_type}/{id}/tags: {request: add}
+    # The read answers {"default": ..., "previous_default": ...}.
+    /enrichment/event_enrichments/default: {response: default, request: default}
+    # The read answers a list, of one item when ?type= names it.
+    /session_configurations: {response: session_configurations, request: session_configuration}
+  # (Inside allOf because "required" beside a field's schema marks the field
+  # itself required, not its properties.)
+  extraFields:
+    # Without an id the write would clear the account's default.
+    /enrichment/event_enrichments/default:
+      default:
+        allOf:
+        - type: object
+          required: [id, type]
+          properties:
+            id: {type: string}
+            type: {type: string, enum: [event_enrichment_reference]}
+  # A session configuration is one per type (mobile or web), named by ?type=
+  # on every call, so an object never touches the other type's.
+  queryFields:
+    /session_configurations: [type]
+  readFirst:
+  - /session_configurations
   exclude:
   - pagerduty_event_rule
   - pagerduty_ruleset

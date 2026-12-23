@@ -60,7 +60,7 @@ spec:
                 type: integer
               contact_method:
                 type: object
-                properties: {}
+                x-kubernetes-preserve-unknown-fields: true
               urgency:
                 type: string
                 enum:
